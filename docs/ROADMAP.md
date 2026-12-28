@@ -54,7 +54,7 @@ A session that turns out too big is split (S2a, S2b) and the table updated.
 
 ### Who reviews
 
-The session that wrote the code runs the review, using a separate agent as reviewer.
+The session that wrote the code runs the review, using a separate agent as reviewer. Repeat review and fix until no blocking or high findings remain; if three rounds have not got there, stop and ask the user.
 
 - **Fresh context.** Start a new agent, not a fork, which would inherit the author's conversation.
 - **Neutral brief.** Point it at the session's section of this file, the gates and the changed files. Do not argue why the work is correct.
@@ -236,3 +236,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S0: moved from the 002 session folder to `docs/ROADMAP.md`. Each session now records its work in its own folder.
 - S0: stated explicitly that a session is accepted only after a review with no open blocking or high findings, so no session treats the review as optional.
 - S0: added "Who reviews": a separate fresh agent within the same session, so the author does not judge their own work.
+- S0: review repeats until no blocking or high findings remain, with the user asked after three unsuccessful rounds, so a failing session cannot loop without end.
