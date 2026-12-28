@@ -4,7 +4,8 @@ lengths as numbers from an ordered field, and similar triangles. There are no
 coordinates. This is not Euclid's or Hilbert's original system, which has no
 numbers.
 
-A theorem from contradictory axioms proves nothing, so these still need a model.
+A theorem from contradictory axioms proves nothing, so `Model.lean` builds
+these on the real coordinate plane.
 -/
 import FromScratch.Algebra.OrderedField
 

@@ -285,6 +285,51 @@ theorem abs_add_self (a : F) : abs (a + a) = abs a + abs a := by
     rw [CommRing.add_zero] at h'
     rw [abs_of_nonpos h', abs_of_nonpos h, CommRing.neg_add]
 
+/-! ### Squares and signs -/
+
+/-- If `a² ≤ b²` and `b` is not negative, then `a ≤ b`. -/
+theorem le_of_mul_self_le {a b : F} (hb : 0 ≤ b) (h : a * a ≤ b * b) : a ≤ b := by
+  cases le_total a b with
+  | inl hab => exact hab
+  | inr hba =>
+    -- If `b ≤ a` then `b² ≤ b a ≤ a²`, so the two squares are equal.
+    have ha : 0 ≤ a := le_trans 0 b a hb hba
+    have scale : ∀ c : F, 0 ≤ c → c * b ≤ c * a := fun c hc => by
+      have gap : 0 ≤ a + -b := by
+        have step := add_le_add_left b a hba (-b)
+        rwa [CommRing.neg_add_cancel, CommRing.add_comm] at step
+      have step := add_le_add_left 0 _ (mul_nonneg c (a + -b) hc gap) (c * b)
+      rwa [CommRing.add_zero, ← CommRing.mul_add, CommRing.add_comm a,
+        ← CommRing.add_assoc, CommRing.add_neg_cancel, CommRing.zero_add] at step
+    have low : b * b ≤ a * b := by
+      rw [CommRing.mul_comm a b]
+      exact scale b hb
+    have same : a * a = b * b :=
+      le_antisymm _ _ h (le_trans _ _ _ low (scale a ha))
+    rw [mul_self_inj ha hb same]
+    exact le_refl b
+
+theorem abs_mul_abs_self (a : F) : abs a * abs a = a * a := by
+  cases le_total 0 a with
+  | inl h => rw [abs_of_nonneg h]
+  | inr h => rw [abs_of_nonpos h, CommRing.neg_mul, CommRing.mul_neg, CommRing.neg_neg]
+
+/-- Two numbers on the same side of zero can trade their absolute values. -/
+theorem mul_abs_comm_of_mul_pos {a b : F} (h : 0 < a * b) : a * abs b = b * abs a := by
+  have a_ne : a ≠ 0 := fun e => by
+    rw [e, CommRing.zero_mul] at h
+    exact lt_irrefl 0 h
+  cases pos_or_neg_pos a_ne with
+  | inl ha =>
+    have hb := pos_of_mul_pos_left ha h
+    rw [abs_of_nonneg (le_of_lt ha), abs_of_nonneg (le_of_lt hb), CommRing.mul_comm]
+  | inr ha =>
+    have negated : 0 < -a * -b := by
+      rwa [CommRing.neg_mul, CommRing.mul_neg, CommRing.neg_neg]
+    have hb := pos_of_mul_pos_left ha negated
+    rw [← abs_neg a, ← abs_neg b, abs_of_nonneg (le_of_lt ha), abs_of_nonneg (le_of_lt hb),
+      CommRing.mul_neg, CommRing.mul_neg, CommRing.mul_comm]
+
 /-! ### Reflecting a number through another
 
 The *reflection* of `x` through `y` is `y + y - x`. -/

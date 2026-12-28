@@ -1,6 +1,6 @@
 # 009: Roadmap S6, Level 3 axioms and theorem
 
-**Status:** done (2026-12-27). Gates G1–G6 pass, with no open blocking or high findings. Level 3 is not complete until S7 gives the axioms a model.
+**Status:** done (2026-12-27). Gates G1–G6 pass, with no open blocking or high findings. S7 later gave the axioms a model ([010](../010-from-scratch-model/README.md)), which completes Level 3.
 
 ## Goal
 
@@ -26,7 +26,7 @@ Session S6 of the [roadmap](../ROADMAP.md): a Birkhoff/SMSG-style geometry witho
 
 ## Things to know
 
-- There is still no model in the repository, so nothing in it shows the axioms are consistent. That is S7. The review checked them against a throwaway model built with Mathlib and found them all true there; see [03-review.md](03-review.md).
+- The model of the axioms is in [Level3/Model.lean](../../FromScratch/FromScratch/Level3/Model.lean), from S7. It shows they are consistent.
 - The axioms `dist_nonneg`, `dist_comm` and `dist_eq_zero` are used. The inequality `triangle` is not; only its equality case `triangle_eq` is.
 - No `grind` bridge was needed, and `OrderedField` still does not promise `0⁻¹ = 0`.
 - To give `angle_trans` explicit arguments, pass three points for the source angle, three for the middle and three for the target, then the two proofs.

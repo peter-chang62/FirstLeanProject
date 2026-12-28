@@ -19,6 +19,7 @@ None.
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [010-from-scratch-model](010-from-scratch-model/README.md) | Roadmap S7: the coordinate plane satisfies the Level 3 axioms, which finishes Level 3 and the roadmap | 2026-12-27 |
 | [009-from-scratch-level3](009-from-scratch-level3/README.md) | Roadmap S6: geometry axioms without coordinates and the Level 3 theorem `pythagorean_synthetic` | 2026-12-27 |
 | [008-from-scratch-completeness](008-from-scratch-completeness/README.md) | Roadmap S5: completeness of the reals, which finishes Level 2 | 2026-12-27 |
 | [007-from-scratch-square-roots](007-from-scratch-square-roots/README.md) | Roadmap S4: square roots, lengths and the Level 2 theorem `pythagorean_dist` | 2026-12-27 |

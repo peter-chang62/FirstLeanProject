@@ -23,14 +23,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S7: coordinate model of the axioms.**
-
-- S1 to S6 are done. S7 is the last session: it completes Level 3.
-- Read [007](007-from-scratch-square-roots/README.md) for `sqrt` and `dist`, and [009](009-from-scratch-level3/README.md) for `Geometry`.
-- Build `Geometry Real` with `Point Real` as the points, in `Level3/Model.lean`. The distance is `FromScratch.dist` from [Real/Pythagorean.lean](../FromScratch/FromScratch/Real/Pythagorean.lean).
-- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) has `mul_pos`, `mul_self_pos`, `pos_of_mul_pos_left` and `abs_mul_of_nonneg`, among others.
-- The S6 review built the plane with Mathlib and found every axiom true, so no axiom change is expected.
-- `grind` cannot use our interface directly. If the hand algebra gets heavy, first add an instance turning an `OrderedField` into Lean's `grind` field classes. The field class also needs `0⁻¹ = 0`, which `OrderedField` does not promise (`Real.inv_zero` proves it for the reals): use only the ring and order classes, or add `inv_zero` to the interface and log it.
+**None planned.** S1 to S7 are done, so all three levels are complete. See [010](010-from-scratch-model/README.md) for the last one.
 
 ## Decisions
 
@@ -47,7 +40,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | done | [007](007-from-scratch-square-roots/README.md) |
 | S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | done | [009](009-from-scratch-level3/README.md) |
-| S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | not started | none yet |
+| S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | done | [010](010-from-scratch-model/README.md) |
 
 A session that turns out too big is split (S2a, S2b) and the table updated.
 
@@ -161,11 +154,9 @@ Gates: the axioms match the specification (or the change log says why not), and 
 
 ## S7: model (are the axioms consistent?)
 
-A theorem from contradictory axioms proves nothing. Build `Geometry Real` on the coordinate plane:
-- A line is a base point plus a unit direction.
-- Angles are congruent when all arms have non-zero length **and** the cosines agree (compared by cross-multiplying, no trigonometry). Without the arm condition `angle_trans` is false.
-- The equality case of the triangle inequality comes from Lagrange's identity.
-- The triangle inequality for `dist` also needs that squaring keeps the order of non-negative numbers (or that `sqrt` does). Neither lemma exists yet. `dist_comm` and `dist_eq_zero` follow from the lemmas S4 left.
+A theorem from contradictory axioms proves nothing, so the axioms are built on the real coordinate plane.
+
+Done. Source: [Model.lean](../FromScratch/FromScratch/Level3/Model.lean) (`coordinatePlane`, `coordinatePlane_rightAngle_iff`), pinned in [Tests/Level3.lean](../FromScratch/Tests/Level3.lean).
 
 Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_synthetic` applies to the right triangle.
 
@@ -183,3 +174,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S4: `Real.sqrt` is chosen from an existence proof, which builds the sequence described above, instead of being defined as that sequence, so nothing has to respect the quotient. `sqrt x = 0` for negative `x`, as the sequence gives. No statement changed.
 - S5: added `Real.tendsTo_unique` beyond the gate, so the tests can show that not every number is a limit. No definition or statement changed.
 - S6: the proof takes a shorter route than planned. It shows that the feet of the altitude measured from `A` and from `B` are the same point and compares their coordinates, instead of placing that point halfway along a reflected segment and solving two absolute-value equations. No definition, axiom or statement changed.
+- S7: added `coordinatePlane_rightAngle_iff` beyond the gate: a right angle in the model is exactly a pair of orthogonal arms. The `grind` bridge is a local instance for the reals, ring classes only, so `OrderedField` did not need `inv_zero`. No definition, axiom or statement changed.
