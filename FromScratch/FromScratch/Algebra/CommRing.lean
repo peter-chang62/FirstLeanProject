@@ -68,6 +68,46 @@ theorem sub_sub_sub_cancel (a b c : R) : (a - c) - (b - c) = a - b := by
   have regroup : a + -c + (-b + c) = a + -b + (-c + c) := by ac_rfl
   rw [regroup, neg_add_cancel, add_zero]
 
+theorem zero_mul (a : R) : 0 * a = 0 := by
+  rw [mul_comm, mul_zero]
+
+theorem neg_zero : -(0 : R) = 0 := by
+  have h := neg_add_cancel (0 : R)
+  rwa [add_zero] at h
+
+theorem sub_self (a : R) : a - a = 0 := by
+  rw [sub_eq_add_neg, add_neg_cancel]
+
+theorem sub_zero (a : R) : a - 0 = a := by
+  rw [sub_eq_add_neg, neg_zero, add_zero]
+
+theorem zero_sub (a : R) : 0 - a = -a := by
+  rw [sub_eq_add_neg, zero_add]
+
+theorem neg_sub (a b : R) : -(a - b) = b - a := by
+  rw [sub_eq_add_neg, sub_eq_add_neg, neg_add, neg_neg, add_comm]
+
+theorem eq_of_sub_eq_zero {a b : R} (h : a - b = 0) : a = b := by
+  apply add_left_cancel (a := -b)
+  rw [neg_add_cancel, add_comm, ← sub_eq_add_neg, h]
+
+/-- Two differences that share a middle term join up. -/
+theorem sub_add_sub_cancel (a b c : R) : (a - b) + (b - c) = a - c := by
+  simp only [sub_eq_add_neg]
+  have regroup : a + -b + (b + -c) = a + -c + (-b + b) := by ac_rfl
+  rw [regroup, neg_add_cancel, add_zero]
+
+theorem add_sub_add_left (a b c : R) : (c + a) - (c + b) = a - b := by
+  simp only [sub_eq_add_neg, neg_add]
+  have regroup : c + a + (-c + -b) = a + -b + (-c + c) := by ac_rfl
+  rw [regroup, neg_add_cancel, add_zero]
+
+/-- A number has at most one inverse. -/
+theorem inv_unique {a b c : R} (hb : a * b = 1) (hc : a * c = 1) : b = c :=
+  calc b = (a * c) * b := by rw [hc, one_mul]
+    _ = c * (a * b) := by rw [mul_comm a c, mul_assoc]
+    _ = c := by rw [hb, mul_comm, one_mul]
+
 /-- `(a - b)² + 2ab = a² + b²`, written without numerals or powers. -/
 theorem sub_mul_self_add (a b : R) :
     (a - b) * (a - b) + (a * b + a * b) = a * a + b * b := by

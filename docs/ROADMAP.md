@@ -23,12 +23,14 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S3: ordered field.**
+**S4: square roots and lengths.**
 
-- S1 and S2 are done. S2's code is in `FromScratch/FromScratch/Real/`; read [005](005-from-scratch-reals/README.md) for how to work with a real.
-- Build `OrderedField Real` on top of the existing `CommRing Real` instance.
-- The sequences use core's `Rat.abs`, not `FromScratch.abs`. A statement about the absolute value of a real uses the latter.
-- Facts that follow from the ring axioms go in the `FromScratch.CommRing` namespace, in [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean). Only `+` is registered for `ac_rfl`; register `*` there if needed.
+- S1 to S3 are done. S3's code is in `FromScratch/FromScratch/Real/`; read [006](006-from-scratch-ordered-field/README.md) for how to work with the order and inverses, and [005](005-from-scratch-reals/README.md) for reals in general.
+- Still missing: if every term of a sequence is `≥ 0`, then `0 ≤` its real.
+- The proof that `1/(n+1)` tends to zero is in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean). The `sqrt` sequence uses that tolerance, so move it into the library.
+- `sqrt` can be chosen from an existence proof, as `⁻¹` is in [Field.lean](../FromScratch/FromScratch/Real/Field.lean), which avoids showing that it respects the quotient.
+- There are no general ordered field lemmas yet. Those that follow from the interface go in [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean), where `grind` and `omega` are not allowed.
+- For S5: it will need that `ofRat (a.seq m)` gets within any `ofRat ε` of `mk a` for all large `m`. `exists_rat_near` proves this for one `m`, inside its proof.
 
 ## Decisions
 
@@ -41,7 +43,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | --- | --- | --- | --- | --- |
 | S1 | Project scaffold, algebra interfaces, **Level 1 theorem** | none | done | [004](004-from-scratch-level1/README.md) |
 | S2 | Real numbers as a commutative ring | S1 | done | [005](005-from-scratch-reals/README.md) |
-| S3 | Real numbers as an ordered field | S2 | not started | none yet |
+| S3 | Real numbers as an ordered field | S2 | done | [006](006-from-scratch-ordered-field/README.md) |
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | not started | none yet |
 | S5 | Completeness: **Level 2 complete** | S3 | not started | none yet |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | not started | none yet |
@@ -130,6 +132,8 @@ Gates: `CommRing Real` instance; `ofRat` preserves `0 1 + ×` and is injective; 
 ## S3: ordered field
 
 Positivity (eventually above some rational `ε > 0`), trichotomy, inverses of nonzero reals. Define `0⁻¹ = 0`, so that S6 can still add `inv_zero` to `OrderedField`.
+
+Done. Source: [Order.lean](../FromScratch/FromScratch/Real/Order.lean), [Field.lean](../FromScratch/FromScratch/Real/Field.lean) (`OrderedField Real`, `Real.inv_zero`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
 
 Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arbitrarily close to every real; every positive real is above `ofRat ε` for some rational `ε > 0` (Archimedean, needed with S5 to certify the reals).
 

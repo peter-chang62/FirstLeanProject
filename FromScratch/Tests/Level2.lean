@@ -6,7 +6,7 @@ Equality of reals cannot be decided by computing, so the checks are proofs.
 -/
 import FromScratch.Algebra.Rat
 import FromScratch.Level1.Pythagorean
-import FromScratch.Real.Basic
+import FromScratch.Real.Field
 
 open FromScratch
 
@@ -80,13 +80,16 @@ theorem reciprocal_isCauchy : IsCauchy reciprocal := by
   grind
 
 -- So it stands for `0`: the quotient identifies more than equal sequences.
-example : (∀ n, reciprocal n ≠ 0) ∧
-    Real.mk ⟨reciprocal, reciprocal_isCauchy⟩ = 0 := by
-  refine ⟨fun n => Rat.ne_of_gt (reciprocal_pos n), Real.sound ?_⟩
+theorem mk_reciprocal : Real.mk ⟨reciprocal, reciprocal_isCauchy⟩ = 0 := by
+  refine Real.sound ?_
   have e : (fun n => reciprocal n - 0) = reciprocal := funext fun n => by grind
   show TendsZero (fun n => reciprocal n - 0)
   rw [e]
   exact reciprocal_tendsZero
+
+example : (∀ n, reciprocal n ≠ 0) ∧
+    Real.mk ⟨reciprocal, reciprocal_isCauchy⟩ = 0 :=
+  ⟨fun n => Rat.ne_of_gt (reciprocal_pos n), mk_reciprocal⟩
 
 /-! ### The embedding of the rationals is faithful -/
 
@@ -148,6 +151,48 @@ example : distSq (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) ≠
   intro h
   exact absurd (Real.ofRat_injective h) (by decide +kernel)
 
+/-! ### The reals are an ordered field -/
+
+noncomputable example : OrderedField Real := inferInstance
+
+-- There is one ring structure on the reals, not two.
+example : (inferInstance : OrderedField Real).toCommRing = Real.instCommRing := rfl
+
+/-! ### The order is the expected one -/
+
+example : (0 : Real) < 1 := by
+  rw [← Real.ofRat_zero, ← Real.ofRat_one, Real.ofRat_lt]
+  decide +kernel
+
+example : ¬ (1 : Real) < 0 := by
+  rw [← Real.ofRat_zero, ← Real.ofRat_one, Real.ofRat_lt]
+  decide +kernel
+
+example : Real.ofRat (-1) < 0 := by
+  rw [← Real.ofRat_zero, Real.ofRat_lt]
+  decide +kernel
+
+example : Real.ofRat (1 / 3) ≤ Real.ofRat (1 / 2) := by
+  rw [Real.ofRat_le]
+  decide +kernel
+
+-- Every term of `1, 1/2, 1/3, …` is positive, but the real is not.
+example : (∀ n, 0 < reciprocal n) ∧
+    ¬ (0 : Real) < Real.mk ⟨reciprocal, reciprocal_isCauchy⟩ := by
+  refine ⟨reciprocal_pos, fun h => ?_⟩
+  rw [mk_reciprocal] at h
+  exact ((Real.lt_iff 0 0).mp h).2 rfl
+
+/-! ### Inverses -/
+
+example : (Real.ofRat 2)⁻¹ = Real.ofRat (1 / 2) := by
+  rw [← Real.ofRat_inv]
+  exact congrArg Real.ofRat (by decide +kernel)
+
+example : Real.ofRat 2 * (Real.ofRat 2)⁻¹ = 1 :=
+  OrderedField.mul_inv_cancel _ fun h =>
+    absurd (Real.ofRat_injective (q := 0) h) (by decide +kernel)
+
 /-! ### The headline statements, restated -/
 
 -- If any of these is weakened, this stops compiling.
@@ -163,6 +208,18 @@ example (p q : Rat) : Real.ofRat (p - q) = Real.ofRat p - Real.ofRat q :=
 example (p q : Rat) (h : Real.ofRat p = Real.ofRat q) : p = q :=
   Real.ofRat_injective h
 example : (0 : Real) ≠ 1 := Real.zero_ne_one
+
+example (p q : Rat) : Real.ofRat p < Real.ofRat q ↔ p < q := Real.ofRat_lt p q
+example (p q : Rat) : Real.ofRat p ≤ Real.ofRat q ↔ p ≤ q := Real.ofRat_le p q
+example : (0 : Real)⁻¹ = 0 := Real.inv_zero
+example (q : Rat) : Real.ofRat q⁻¹ = (Real.ofRat q)⁻¹ := Real.ofRat_inv q
+example (p q : Rat) : Real.ofRat (p / q) = Real.ofRat p / Real.ofRat q :=
+  Real.ofRat_div p q
+example (x : Real) (ε : Rat) (hε : 0 < ε) :
+    ∃ q : Rat, abs (x - Real.ofRat q) < Real.ofRat ε :=
+  Real.exists_rat_near x hε
+example (x : Real) (hx : 0 < x) : ∃ ε : Rat, 0 < ε ∧ Real.ofRat ε < x :=
+  Real.exists_rat_pos_lt hx
 
 example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
     distSq A B = distSq A C + distSq B C :=
@@ -205,3 +262,35 @@ example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
 /-- info: 'FromScratch.Real.zero_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Real.zero_ne_one
+
+/-- info: 'FromScratch.Real.instOrderedField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.instOrderedField
+
+/-- info: 'FromScratch.Real.ofRat_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.ofRat_lt
+
+/-- info: 'FromScratch.Real.ofRat_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.ofRat_le
+
+/-- info: 'FromScratch.Real.inv_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.inv_zero
+
+/-- info: 'FromScratch.Real.ofRat_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.ofRat_inv
+
+/-- info: 'FromScratch.Real.ofRat_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.ofRat_div
+
+/-- info: 'FromScratch.Real.exists_rat_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.exists_rat_near
+
+/-- info: 'FromScratch.Real.exists_rat_pos_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.exists_rat_pos_lt

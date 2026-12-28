@@ -16,6 +16,11 @@ theorem Rat.abs_sub_le (a b c : Rat) : (a - c).abs ≤ (a - b).abs + (b - c).abs
   have e : a - b + (b - c) = a - c := by grind
   rwa [e] at h
 
+/-- A bound on the absolute value bounds the number on both sides. -/
+theorem Rat.bounds_of_abs_lt {a b : Rat} (h : a.abs < b) : -b < a ∧ a < b := by
+  unfold Rat.abs at h
+  split at h <;> grind
+
 /-- The absolute value of a product is the product of the absolute values. -/
 theorem Rat.abs_mul (a b : Rat) : (a * b).abs = a.abs * b.abs := by
   -- Both sides ignore the signs, so it is enough to treat non-negative factors.

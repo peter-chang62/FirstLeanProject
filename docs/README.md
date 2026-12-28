@@ -19,6 +19,7 @@ None.
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [006-from-scratch-ordered-field](006-from-scratch-ordered-field/README.md) | Roadmap S3: order and inverses, so the reals are an ordered field | 2026-12-27 |
 | [005-from-scratch-reals](005-from-scratch-reals/README.md) | Roadmap S2: the reals as Cauchy sequences of rationals, a commutative ring containing `Rat` | 2026-12-27 |
 | [004-from-scratch-level1](004-from-scratch-level1/README.md) | Roadmap S1: the Mathlib-free `FromScratch/` package and the Level 1 theorem `pythagorean_sq` | 2026-12-27 |
 | [003-repo-cleanup](003-repo-cleanup/README.md) | Removed the starter program, `Untitled/` became the ignored `scratch/`, started git | 2026-12-27 |
