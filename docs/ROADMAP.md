@@ -33,8 +33,8 @@ A session that turns out too big is split (S2a, S2b) and the table updated.
 - **Start of a session:** read this file, beginning with **Next session**. Unless it says otherwise, take the lowest-numbered session that is not done and whose needs are done.
 - **During:** record the work in that session's own folder, `docs/NNN-slug/`, following [README.md](README.md).
 - **End of a session:**
-  1. Run every gate and record the results in the session folder.
-  2. Update the status table. Mark `done` only if all gates pass, else `in progress`. Link the folder under **Record**.
+  1. Run every gate, including the review (G6), and record the results and findings in the session folder.
+  2. Update the status table. Mark `done` only if all gates pass, which means the review has no open blocking or high findings; else `in progress`. Link the folder under **Record**.
   3. Rewrite **Next session**: which one, and what it needs to know that this file does not already say.
   4. Revise later sessions if what you learned changes them.
   5. Update the index in [README.md](README.md).
@@ -43,12 +43,25 @@ A session that turns out too big is split (S2a, S2b) and the table updated.
 
 ## Gates for every session
 
+**A session is accepted only when it passes a review with no open blocking or high findings (G6).** Passing G1–G5 is not enough, and a session that has not been reviewed is not `done`.
+
 - **G1** `lake build --wfail` and `lake test` pass in `FromScratch/`. The test library is a default target, so `--wfail` covers it.
 - **G2** No `require` in `FromScratch/lakefile.toml`; no `import Mathlib`.
 - **G3** No `sorry`, `axiom` or `native_decide`. Each headline result has a `#guard_msgs` + `#print axioms` check showing at most `propext`, `Classical.choice`, `Quot.sound`.
 - **G4** Both libraries use `globs`, so every `.lean` file is built and an unimported one cannot hide a `sorry` or a skipped test.
 - **G5** `Tests/` restates each headline statement as an `example` proved by the theorem, so a weakened theorem breaks the build.
 - **G6** A review finds no open blocking issue (a gate fails, or a theorem is wrong or empty) or high issue (a later session must redo work).
+
+### Who reviews
+
+The session that wrote the code runs the review, using a separate agent as reviewer.
+
+- **Fresh context.** Start a new agent, not a fork, which would inherit the author's conversation.
+- **Neutral brief.** Point it at the session's section of this file, the gates and the changed files. Do not argue why the work is correct.
+- **Statements first.** It checks definitions, axioms and theorem statements against this file, looking for ones that are wrong or empty. A passing build is not enough.
+- **Read-only.** The reviewer reports and the author fixes. After any fix, the reviewer checks again.
+- **No self-downgrading.** The author cannot lower a finding's severity or dismiss it alone. Disagreements go to the user.
+- **Strong model.** Use one at least as capable as the author's. Review is not a menial subtask to delegate to a cheaper model.
 
 ## Layout
 
@@ -221,3 +234,5 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 
 - S0: roadmap created.
 - S0: moved from the 002 session folder to `docs/ROADMAP.md`. Each session now records its work in its own folder.
+- S0: stated explicitly that a session is accepted only after a review with no open blocking or high findings, so no session treats the review as optional.
+- S0: added "Who reviews": a separate fresh agent within the same session, so the author does not judge their own work.
