@@ -17,7 +17,7 @@ Make the repository readable to a newcomer without proving anything new: [roadma
 
 - A new Lean file goes in the folder for its subject, gets a header saying what it holds and builds on, and is picked up by the globs without being imported.
 - `AxiomaticGeometry/` outside the model imports only `Algebra/`. Keep it that way, so the axiomatic theorem depends on neither coordinates nor the reals.
-- To check that a later reorganization changes no statement, list every declaration with its type before and after and compare. The counts were 369 before and 373 after, the four extra being model helpers that lost `private`.
+- To check that a later reorganization changes no statement, list every public declaration with its type before and after and compare. The counts were 369 before and 373 after, the four extra being model helpers that lost `private`.
 - Claude Code's auto mode blocked a scripted edit of `CLAUDE.md`. Expect to ask the user before changing it.
 
 ## History
@@ -27,3 +27,4 @@ Make the repository readable to a newcomer without proving anything new: [roadma
 | [01-implementation.md](01-implementation.md) | What was moved and split, choices made, gate results |
 | [02-review.md](02-review.md) | First independent review: one high and four low findings |
 | [03-implementation.md](03-implementation.md) | The `CLAUDE.md` update, and the second review's findings |
+| [04-review.md](04-review.md) | Last check: two low findings |
