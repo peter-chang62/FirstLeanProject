@@ -23,10 +23,11 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S1: project scaffold and Level 1 theorem.**
+**S2: real numbers, ring structure.**
 
-- No `FromScratch/` code exists yet.
-- The repository is now under git. The starter program is gone, and `scratch/` is the user's ignored folder ([003](003-repo-cleanup/README.md)).
+- S1 is done. Its code is in `FromScratch/`; see [004](004-from-scratch-level1/README.md).
+- Facts that follow from the ring axioms go in the `FromScratch.CommRing` namespace, in [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean). Only `+` is registered for `ac_rfl`; register `*` there if needed.
+- The ban on `grind` and `omega` was for S1's files only (see [Proof style](#proof-style)).
 
 ## Decisions
 
@@ -37,7 +38,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 | Session | Delivers | Needs | Status | Record |
 | --- | --- | --- | --- | --- |
-| S1 | Project scaffold, algebra interfaces, **Level 1 theorem** | none | not started | none yet |
+| S1 | Project scaffold, algebra interfaces, **Level 1 theorem** | none | done | [004](004-from-scratch-level1/README.md) |
 | S2 | Real numbers as a commutative ring | S1 | not started | none yet |
 | S3 | Real numbers as an ordered field | S2 | not started | none yet |
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | not started | none yet |
@@ -88,6 +89,8 @@ The session that wrote the code runs the review, using a separate agent as revie
 ```
 FromScratch/
   lakefile.toml  lean-toolchain  .gitignore
+  FromScratch.lean        empty root modules, so the globs cover them
+  Tests.lean
   FromScratch/Algebra/    CommRing, OrderedField, Int and Rat instances
   FromScratch/Level1/     coordinates, squared distance
   FromScratch/Real/       Level 2
@@ -103,49 +106,10 @@ FromScratch/
 
 The algebra interfaces come first because Levels 2 and 3 plug into them. Subtraction, division and `<` must be fields of the interfaces: defining them generically clashes with Lean's own on `Int` and `Rat`.
 
-```lean
-namespace FromScratch
-
-class CommRing (R : Type) extends Add R, Mul R, Neg R, Sub R, Zero R, One R where
-  add_assoc : ∀ a b c : R, a + b + c = a + (b + c)
-  add_comm : ∀ a b : R, a + b = b + a
-  zero_add : ∀ a : R, 0 + a = a
-  neg_add_cancel : ∀ a : R, -a + a = 0
-  mul_assoc : ∀ a b c : R, a * b * c = a * (b * c)
-  mul_comm : ∀ a b : R, a * b = b * a
-  one_mul : ∀ a : R, 1 * a = a
-  mul_add : ∀ a b c : R, a * (b + c) = a * b + a * c
-  sub_eq_add_neg : ∀ a b : R, a - b = a + -b
-
-class OrderedField (F : Type) extends CommRing F, Inv F, Div F, LE F, LT F where
-  zero_ne_one : (0 : F) ≠ 1
-  mul_inv_cancel : ∀ a : F, a ≠ 0 → a * a⁻¹ = 1
-  div_eq_mul_inv : ∀ a b : F, a / b = a * b⁻¹
-  le_refl : ∀ a : F, a ≤ a
-  le_trans : ∀ a b c : F, a ≤ b → b ≤ c → a ≤ c
-  le_antisymm : ∀ a b : F, a ≤ b → b ≤ a → a = b
-  le_total : ∀ a b : F, a ≤ b ∨ b ≤ a
-  lt_iff : ∀ a b : F, a < b ↔ a ≤ b ∧ a ≠ b
-  add_le_add_left : ∀ a b : F, a ≤ b → ∀ c, c + a ≤ c + b
-  mul_nonneg : ∀ a b : F, 0 ≤ a → 0 ≤ b → 0 ≤ a * b
-
-noncomputable def abs {F : Type} [OrderedField F] (a : F) : F :=
-  open Classical in if 0 ≤ a then a else -a
-
-structure Point (R : Type) where
-  x : R
-  y : R
-
-instance {R : Type} [CommRing R] : Sub (Point R) := ⟨fun A B => ⟨A.x - B.x, A.y - B.y⟩⟩
-def dot {R : Type} [CommRing R] (u v : Point R) : R := u.x * v.x + u.y * v.y
-def distSq {R : Type} [CommRing R] (A B : Point R) : R := dot (A - B) (A - B)
-
-theorem pythagorean_sq {R : Type} [CommRing R] (A B C : Point R)
-    (right : dot (A - C) (B - C) = 0) :
-    distSq A B = distSq A C + distSq B C := sorry
-```
-
-`sorry` marks what the session must prove.
+Done. Source:
+- Interfaces: [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean), [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) (with `abs`)
+- Instances: [Int.lean](../FromScratch/FromScratch/Algebra/Int.lean), [Rat.lean](../FromScratch/FromScratch/Algebra/Rat.lean)
+- Level 1: [Point.lean](../FromScratch/FromScratch/Level1/Point.lean), [Pythagorean.lean](../FromScratch/FromScratch/Level1/Pythagorean.lean) (`pythagorean_sq`, pinned in [Tests/Level1.lean](../FromScratch/Tests/Level1.lean))
 
 Gates:
 - `CommRing Int` and `OrderedField Rat` instances compile, so the interfaces can be satisfied.
@@ -162,7 +126,7 @@ Gates: `CommRing Real` instance; `ofRat` preserves `0 1 + ×` and is injective; 
 
 ## S3: ordered field
 
-Positivity (eventually above some rational `ε > 0`), trichotomy, inverses of nonzero reals.
+Positivity (eventually above some rational `ε > 0`), trichotomy, inverses of nonzero reals. Define `0⁻¹ = 0`, so that S6 can still add `inv_zero` to `OrderedField`.
 
 Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arbitrarily close to every real; every positive real is above `ofRat ε` for some rational `ε > 0` (Archimedean, needed with S5 to certify the reals).
 
@@ -237,7 +201,7 @@ Proof route (checked on paper), with `a = BC`, `b = AC`, `c = AB`, `h = ab/c`:
 5. Reflect `C` through `D` to `C'`. The right angle gives `EC' = EC = h` for every `E` on line `AB` (step 2 again when `E` is past `A`). `CC' = 2h`, so by `triangle_eq` `E` is on line `CC'`, halfway: `E = D`.
 6. So `|c − b²/c| = a²/c` and `|c − a²/c| = b²/c`, whose only solution is `c² = a² + b²`.
 
-`grind` cannot use our interface directly. If the hand algebra gets heavy, first add an instance turning an `OrderedField` into Lean's `grind` field classes.
+`grind` cannot use our interface directly. If the hand algebra gets heavy, first add an instance turning an `OrderedField` into Lean's `grind` field classes. The field class also needs `0⁻¹ = 0`, which `OrderedField` does not promise: use only the ring and order classes, or add `inv_zero` to the interface and log it.
 
 Gates: the axioms match the block above (or the change log says why not), and none mentions a squared length or a dot product; the theorem is proved. Level 3 is **not** complete until S7.
 
@@ -258,3 +222,5 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S0: added "Who reviews": a separate fresh agent within the same session, so the author does not judge their own work.
 - S0: review repeats until no blocking or high findings remain, with the user asked after three unsuccessful rounds, so a failing session cannot loop without end.
 - S0: added "Dispute after, not before": telling the reviewer beforehand what not to flag would let the author downgrade findings in advance, while a dispute about a reported finding can be checked.
+- S1: added the empty root modules `FromScratch.lean` and `Tests.lean` and used the globs `FromScratch.*` and `Tests.*`. A glob of submodules only would have left a root file unbuilt, against G4.
+- S1: noted under S3 and S6 that `OrderedField` does not promise `0⁻¹ = 0`, which Lean's `grind` field class requires. No definition changed.

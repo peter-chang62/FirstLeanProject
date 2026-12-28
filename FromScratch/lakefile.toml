@@ -1,0 +1,14 @@
+name = "FromScratch"
+version = "0.1.0"
+defaultTargets = ["FromScratch", "Tests"]
+testDriver = "Tests"
+
+# `.*` builds the root file and every file under the folder, imported or not.
+
+[[lean_lib]]
+name = "FromScratch"
+globs = ["FromScratch.*"]
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.*"]

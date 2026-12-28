@@ -1,0 +1,84 @@
+/-
+Commutative rings, built without Mathlib: the interface and the few facts
+that follow from it and are needed later.
+-/
+
+namespace FromScratch
+
+/-- A commutative ring. Subtraction is a field of its own, so that instances
+keep the subtraction their type already has. -/
+class CommRing (R : Type) extends Add R, Mul R, Neg R, Sub R, Zero R, One R where
+  add_assoc : ∀ a b c : R, a + b + c = a + (b + c)
+  add_comm : ∀ a b : R, a + b = b + a
+  zero_add : ∀ a : R, 0 + a = a
+  neg_add_cancel : ∀ a : R, -a + a = 0
+  mul_assoc : ∀ a b c : R, a * b * c = a * (b * c)
+  mul_comm : ∀ a b : R, a * b = b * a
+  one_mul : ∀ a : R, 1 * a = a
+  mul_add : ∀ a b c : R, a * (b + c) = a * b + a * c
+  sub_eq_add_neg : ∀ a b : R, a - b = a + -b
+
+namespace CommRing
+
+variable {R : Type} [CommRing R]
+
+/-! These two instances let `ac_rfl` reorder sums. -/
+
+instance : Std.Associative (α := R) (· + ·) := ⟨add_assoc⟩
+instance : Std.Commutative (α := R) (· + ·) := ⟨add_comm⟩
+
+theorem add_zero (a : R) : a + 0 = a := by
+  rw [add_comm, zero_add]
+
+theorem add_neg_cancel (a : R) : a + -a = 0 := by
+  rw [add_comm, neg_add_cancel]
+
+/-- A term can be cancelled from the left of both sides. -/
+theorem add_left_cancel {a b c : R} (h : a + b = a + c) : b = c := by
+  have h' := congrArg (fun x => -a + x) h
+  simpa only [← add_assoc, neg_add_cancel, zero_add] using h'
+
+theorem neg_neg (a : R) : - -a = a := by
+  apply add_left_cancel (a := -a)
+  rw [add_neg_cancel, neg_add_cancel]
+
+theorem add_mul (a b c : R) : (a + b) * c = a * c + b * c := by
+  rw [mul_comm, mul_add, mul_comm c a, mul_comm c b]
+
+theorem mul_zero (a : R) : a * 0 = 0 := by
+  apply add_left_cancel (a := a * 0)
+  rw [← mul_add, add_zero, add_zero]
+
+theorem mul_neg (a b : R) : a * -b = -(a * b) := by
+  apply add_left_cancel (a := a * b)
+  rw [← mul_add, add_neg_cancel, add_neg_cancel, mul_zero]
+
+theorem neg_mul (a b : R) : -a * b = -(a * b) := by
+  rw [mul_comm, mul_neg, mul_comm]
+
+/-- The negative of a sum is the sum of the negatives. -/
+theorem neg_add (a b : R) : -(a + b) = -a + -b := by
+  apply add_left_cancel (a := a + b)
+  have regroup : a + b + (-a + -b) = (a + -a) + (b + -b) := by ac_rfl
+  rw [add_neg_cancel, regroup, add_neg_cancel, add_neg_cancel, zero_add]
+
+/-- Shifting both ends of a difference by `c` does not change it. -/
+theorem sub_sub_sub_cancel (a b c : R) : (a - c) - (b - c) = a - b := by
+  simp only [sub_eq_add_neg, neg_add, neg_neg]
+  have regroup : a + -c + (-b + c) = a + -b + (-c + c) := by ac_rfl
+  rw [regroup, neg_add_cancel, add_zero]
+
+/-- `(a - b)² + 2ab = a² + b²`, written without numerals or powers. -/
+theorem sub_mul_self_add (a b : R) :
+    (a - b) * (a - b) + (a * b + a * b) = a * a + b * b := by
+  -- Multiply out first, and only then move the minus signs outwards.
+  simp only [sub_eq_add_neg, mul_add, add_mul]
+  simp only [mul_neg, neg_mul, neg_neg, mul_comm b a]
+  have regroup :
+      a * a + -(a * b) + (-(a * b) + b * b) + (a * b + a * b) =
+        a * a + b * b + (-(a * b) + a * b) + (-(a * b) + a * b) := by ac_rfl
+  rw [regroup, neg_add_cancel, add_zero, add_zero]
+
+end CommRing
+
+end FromScratch
