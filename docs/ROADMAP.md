@@ -61,6 +61,7 @@ The session that wrote the code runs the review, using a separate agent as revie
 - **Statements first.** It checks definitions, axioms and theorem statements against this file, looking for ones that are wrong or empty. A passing build is not enough.
 - **Read-only.** The reviewer reports and the author fixes. After any fix, the reviewer checks again.
 - **No self-downgrading.** The author cannot lower a finding's severity or dismiss it alone. Disagreements go to the user.
+- **Dispute after, not before.** The brief never says what not to flag or how severe something is, except to quote a ruling from the user. The author may dispute a reported finding with evidence; the reviewer decides whether to change it, and if the two still disagree, ask the user.
 - **Strong model.** Use one at least as capable as the author's. Review is not a menial subtask to delegate to a cheaper model.
 
 ## Layout
@@ -237,3 +238,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S0: stated explicitly that a session is accepted only after a review with no open blocking or high findings, so no session treats the review as optional.
 - S0: added "Who reviews": a separate fresh agent within the same session, so the author does not judge their own work.
 - S0: review repeats until no blocking or high findings remain, with the user asked after three unsuccessful rounds, so a failing session cannot loop without end.
+- S0: added "Dispute after, not before": telling the reviewer beforehand what not to flag would let the author downgrade findings in advance, while a dispute about a reported finding can be checked.
