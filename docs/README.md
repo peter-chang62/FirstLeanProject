@@ -1,0 +1,48 @@
+# Code session index
+
+## How to read this
+
+1. Scan the tables below. Start with **Active**, then **Done**.
+2. Open the `README.md` of the topic that matches your task. It describes the current state and is usually enough.
+3. Open numbered phase files only if you need the reasoning or history behind something.
+4. Skip **Superseded** topics unless a newer topic sends you there.
+
+## Index
+
+### Active (work still open)
+
+| Topic | Summary | Updated |
+| --- | --- | --- |
+| [002-pythagorean-from-scratch](002-pythagorean-from-scratch/README.md) | Roadmap for a Mathlib-free proof at three levels, sessions S1–S7; no code yet, next is S1 | 2026-12-27 |
+
+### Done (describes the current code)
+
+| Topic | Summary | Updated |
+| --- | --- | --- |
+| [003-repo-cleanup](003-repo-cleanup/README.md) | Removed the starter program, `Untitled/` became the ignored `scratch/`, started git | 2026-12-27 |
+| [001-pythagorean-proof](001-pythagorean-proof/README.md) | Mathlib setup, Pythagorean theorem proof, tests, `Main.lean` build fix | 2026-12-27 |
+
+### Superseded
+
+None.
+
+## Layout and naming
+
+```
+docs/
+  README.md              this index
+  NNN-short-slug/        one folder per line of work, numbered in creation order
+    README.md            current state of the topic
+    01-plan.md
+    02-implementation.md
+    03-review.md
+    04-implementation.md  further rounds keep counting up
+```
+
+- A line of work can span several sessions. A follow-up goes in the same folder; unrelated work gets a new one.
+- Phase files are named `NN-plan.md`, `NN-implementation.md` or `NN-review.md`. They are history: add new ones rather than rewriting old ones.
+- The topic `README.md` is rewritten after each phase so that it always matches the code.
+- After each phase, update the topic's row in the index and move it between tables if its status changed. Keep the newest topic first in each table.
+- When a newer topic replaces an older one, move the old row to **Superseded** and name the replacement.
+- Don't document trivial sessions, such as adding a comment line.
+- Link to source files instead of copying code into these docs.

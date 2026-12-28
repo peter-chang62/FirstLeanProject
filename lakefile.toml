@@ -1,0 +1,15 @@
+name = "Untitled"
+version = "0.1.0"
+defaultTargets = ["Pythagorean"]
+testDriver = "PythagoreanTest"
+
+[[lean_lib]]
+name = "Pythagorean"
+
+[[lean_lib]]
+name = "PythagoreanTest"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
