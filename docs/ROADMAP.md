@@ -23,12 +23,11 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S5: completeness.**
+**S6: Level 3 axioms and theorem.**
 
-- S1 to S4 are done. Read [005](005-from-scratch-reals/README.md) for reals, [006](006-from-scratch-ordered-field/README.md) for the order and inverses, and [007](007-from-scratch-square-roots/README.md) for square roots.
-- S5 will need that `ofRat (a.seq m)` gets within any `ofRat ε` of `mk a` for all large `m`. `exists_rat_near` in [Field.lean](../FromScratch/FromScratch/Real/Field.lean) proves this for one `m`, inside its proof.
-- The tolerances `1/(n+1)` are `reciprocal n`, in [Cauchy.lean](../FromScratch/FromScratch/Real/Cauchy.lean).
-- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) now has a few general lemmas. Add more there, without `grind` or `omega`.
+- S1 to S5 are done, so Level 2 is complete. Read [004](004-from-scratch-level1/README.md) for the interfaces S6 builds on.
+- `Axioms.lean` and `Pythagorean.lean` import only `Algebra/`.
+- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) has general lemmas on `<`, squares and `abs` (`abs_of_nonneg`, `abs_of_nonpos`, `abs_neg`, `abs_sub_comm`, `abs_add_le`), which the ruler axiom will need. Add more there, without `grind` or `omega`.
 
 ## Decisions
 
@@ -43,7 +42,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S2 | Real numbers as a commutative ring | S1 | done | [005](005-from-scratch-reals/README.md) |
 | S3 | Real numbers as an ordered field | S2 | done | [006](006-from-scratch-ordered-field/README.md) |
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | done | [007](007-from-scratch-square-roots/README.md) |
-| S5 | Completeness: **Level 2 complete** | S3 | not started | none yet |
+| S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | not started | none yet |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | not started | none yet |
 
@@ -145,6 +144,8 @@ Gates: `0 ≤ sqrt x`; `0 ≤ x → sqrt x * sqrt x = x`; uniqueness of the non-
 
 ## S5: completeness
 
+Done. Source: [Complete.lean](../FromScratch/FromScratch/Real/Complete.lean) (`Real.IsCauchySeq`, `Real.TendsTo`, `Real.complete`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
+
 Gate: every Cauchy sequence of reals (tolerances `ofRat ε`, `ε > 0`) has a real limit. Without this the construction is not shown to be the real numbers.
 
 ## S6: Level 3 axioms and theorem
@@ -226,3 +227,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S1: noted under S3 and S6 that `OrderedField` does not promise `0⁻¹ = 0`, which Lean's `grind` field class requires. No definition changed.
 - S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Real/RatAbs.lean)), instead of building one. No statement changed.
 - S4: `Real.sqrt` is chosen from an existence proof, which builds the sequence described above, instead of being defined as that sequence, so nothing has to respect the quotient. `sqrt x = 0` for negative `x`, as the sequence gives. No statement changed.
+- S5: added `Real.tendsTo_unique` beyond the gate, so the tests can show that not every number is a limit. No definition or statement changed.

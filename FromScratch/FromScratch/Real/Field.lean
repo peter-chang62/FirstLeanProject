@@ -134,24 +134,31 @@ theorem ofRat_div (p q : Rat) : ofRat (p / q) = ofRat p / ofRat q := by
 
 /-! ### How close the rationals come -/
 
+/-- The terms of a sequence, seen as reals, get close to the real that the
+sequence stands for. -/
+theorem eventually_near_mk (a : CauSeq) {ε : Rat} (hε : 0 < ε) :
+    ∃ N, ∀ m, N ≤ m → abs (mk a - ofRat (a.seq m)) < ofRat ε := by
+  have half : 0 < ε / 2 := by grind
+  obtain ⟨N, hN⟩ := a.isCauchy (ε / 2) half
+  refine ⟨N, fun m hm => ?_⟩
+  unfold abs
+  split
+  · refine ⟨ε / 2, half, N, fun n hn => ?_⟩
+    have := Rat.bounds_of_abs_lt (hN n m hn hm)
+    show ε / 2 ≤ ε + -(a.seq n + -a.seq m)
+    grind
+  · refine ⟨ε / 2, half, N, fun n hn => ?_⟩
+    have := Rat.bounds_of_abs_lt (hN n m hn hm)
+    show ε / 2 ≤ ε + - -(a.seq n + -a.seq m)
+    grind
+
 /-- There are rationals as close as we like to every real. -/
 theorem exists_rat_near (x : Real) {ε : Rat} (hε : 0 < ε) :
     ∃ q : Rat, abs (x - ofRat q) < ofRat ε := by
   refine Quotient.inductionOn x fun a => ?_
-  have half : 0 < ε / 2 := by grind
-  obtain ⟨N, hN⟩ := a.isCauchy (ε / 2) half
   -- A term far enough along the sequence will do.
-  refine ⟨a.seq N, ?_⟩
-  unfold abs
-  split
-  · refine ⟨ε / 2, half, N, fun n hn => ?_⟩
-    have := Rat.bounds_of_abs_lt (hN n N hn (Nat.le_refl N))
-    show ε / 2 ≤ ε + -(a.seq n + -a.seq N)
-    grind
-  · refine ⟨ε / 2, half, N, fun n hn => ?_⟩
-    have := Rat.bounds_of_abs_lt (hN n N hn (Nat.le_refl N))
-    show ε / 2 ≤ ε + - -(a.seq n + -a.seq N)
-    grind
+  obtain ⟨N, hN⟩ := eventually_near_mk a hε
+  exact ⟨a.seq N, hN N (Nat.le_refl N)⟩
 
 /-- The reals are Archimedean: no positive real is below every positive
 rational. -/

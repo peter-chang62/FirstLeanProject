@@ -6,6 +6,7 @@ Equality of reals cannot be decided by computing, so the checks are proofs.
 -/
 import FromScratch.Algebra.Rat
 import FromScratch.Level1.Pythagorean
+import FromScratch.Real.Complete
 import FromScratch.Real.Pythagorean
 
 open FromScratch
@@ -274,6 +275,68 @@ example : dist (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) *
   rw [dist_mul_self, dist_mul_self, dist_mul_self]
   exact not_right_distSq
 
+/-! ### Completeness -/
+
+-- With both definitions written out: every Cauchy sequence has a limit.
+example (u : Nat → Real)
+    (cauchy : ∀ ε : Rat, 0 < ε →
+      ∃ N, ∀ m n, N ≤ m → N ≤ n → abs (u m - u n) < Real.ofRat ε) :
+    ∃ x : Real, ∀ ε : Rat, 0 < ε →
+      ∃ N, ∀ n, N ≤ n → abs (u n - x) < Real.ofRat ε :=
+  Real.complete cauchy
+
+-- Rational tolerances lose nothing: the limit meets every real one too.
+example (u : Nat → Real) (cauchy : Real.IsCauchySeq u) :
+    ∃ x : Real, ∀ e : Real, 0 < e → ∃ N, ∀ n, N ≤ n → abs (u n - x) < e := by
+  obtain ⟨x, limit⟩ := Real.complete cauchy
+  refine ⟨x, fun e he => ?_⟩
+  obtain ⟨ε, hε, below⟩ := Real.exists_rat_pos_lt he
+  obtain ⟨N, hN⟩ := limit ε hε
+  exact ⟨N, fun n hn => OrderedField.lt_trans (hN n hn) below⟩
+
+-- `1, 1/2, 1/3, …` tends to `0`.
+example : Real.TendsTo (fun n => Real.ofRat (reciprocal n)) 0 := by
+  rw [← mk_reciprocal]
+  exact Real.tendsTo_mk ⟨reciprocal, reciprocal_isCauchy⟩
+
+-- The rationals are not complete: a Cauchy sequence of them closes in on `√2`,
+-- so it has no rational limit.
+example : ∃ q : Nat → Rat,
+    Real.IsCauchySeq (fun n => Real.ofRat (q n)) ∧
+      Real.TendsTo (fun n => Real.ofRat (q n)) (Real.sqrt (Real.ofRat 2)) ∧
+      ∀ r : Rat, ¬ Real.TendsTo (fun n => Real.ofRat (q n)) (Real.ofRat r) := by
+  obtain ⟨a, ha⟩ := Quotient.exists_rep (Real.sqrt (Real.ofRat 2))
+  have root : Real.mk a = Real.sqrt (Real.ofRat 2) := ha
+  have limit : Real.TendsTo (fun n => Real.ofRat (a.seq n))
+      (Real.sqrt (Real.ofRat 2)) := by
+    rw [← root]
+    exact Real.tendsTo_mk a
+  refine ⟨a.seq, fun ε hε => ?_, limit,
+    fun r rational => sqrt_two_irrational r (Real.tendsTo_unique limit rational)⟩
+  obtain ⟨N, hN⟩ := a.isCauchy ε hε
+  refine ⟨N, fun m n hm hn => ?_⟩
+  show abs (Real.ofRat (a.seq m) - Real.ofRat (a.seq n)) < Real.ofRat ε
+  rw [← Real.ofRat_sub, Real.ofRat_abs, Real.ofRat_lt]
+  exact hN m n hm hn
+
+-- Alternating between `0` and `1` is not Cauchy among the reals either.
+example : ¬ Real.IsCauchySeq (fun n => Real.ofRat (alternating n)) := by
+  intro h
+  obtain ⟨N, hN⟩ := h 1 (by decide)
+  have step : abs (Real.ofRat (alternating (2 * N)) -
+      Real.ofRat (alternating (2 * N + 1))) < Real.ofRat 1 :=
+    hN (2 * N) (2 * N + 1) (by omega) (by omega)
+  have even : alternating (2 * N) = 0 := ite_eq_left (by omega)
+  have odd : alternating (2 * N + 1) = 1 := ite_eq_right (by omega)
+  rw [even, odd, ← Real.ofRat_sub, Real.ofRat_abs, Real.ofRat_lt] at step
+  exact absurd step (by decide +kernel)
+
+-- A sequence does not tend to just any number.
+example : ¬ Real.TendsTo (fun _ => 1) 0 := by
+  intro wrong
+  have right : Real.TendsTo (fun _ => 1) 1 := Real.tendsTo_mk (CauSeq.const 1)
+  exact Real.zero_ne_one (Real.tendsTo_unique wrong right)
+
 /-! ### The headline statements, restated -/
 
 -- If any of these is weakened, this stops compiling.
@@ -329,6 +392,21 @@ example (A B : Point Real) : dist A B * dist A B = distSq A B := dist_mul_self A
 example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
     dist A B * dist A B = dist A C * dist A C + dist B C * dist B C :=
   pythagorean_dist A B C right
+
+-- `abs` is the usual absolute value in every ordered field.
+example {F : Type} [OrderedField F] (a : F) (h : 0 ≤ a) : abs a = a :=
+  OrderedField.abs_of_nonneg h
+example {F : Type} [OrderedField F] (a : F) (h : a ≤ 0) : abs a = -a :=
+  OrderedField.abs_of_nonpos h
+example (q : Rat) : abs (Real.ofRat q) = Real.ofRat q.abs := Real.ofRat_abs q
+example (a : CauSeq) : Real.TendsTo (fun n => Real.ofRat (a.seq n)) (Real.mk a) :=
+  Real.tendsTo_mk a
+example (u : Nat → Real) (x y : Real) (hx : Real.TendsTo u x)
+    (hy : Real.TendsTo u y) : x = y :=
+  Real.tendsTo_unique hx hy
+example (u : Nat → Real) (cauchy : Real.IsCauchySeq u) :
+    ∃ x, Real.TendsTo u x :=
+  Real.complete cauchy
 
 /-! ### No `sorry`, no extra axioms -/
 
@@ -439,3 +517,27 @@ example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
 /-- info: 'sqrt_two_irrational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms sqrt_two_irrational
+
+/-- info: 'FromScratch.Real.ofRat_abs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.ofRat_abs
+
+/-- info: 'FromScratch.Real.tendsTo_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.tendsTo_mk
+
+/-- info: 'FromScratch.Real.tendsTo_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.tendsTo_unique
+
+/-- info: 'FromScratch.Real.complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.complete
+
+/-- info: 'FromScratch.OrderedField.abs_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrderedField.abs_of_nonneg
+
+/-- info: 'FromScratch.OrderedField.abs_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrderedField.abs_of_nonpos

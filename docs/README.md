@@ -19,6 +19,7 @@ None.
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [008-from-scratch-completeness](008-from-scratch-completeness/README.md) | Roadmap S5: completeness of the reals, which finishes Level 2 | 2026-12-27 |
 | [007-from-scratch-square-roots](007-from-scratch-square-roots/README.md) | Roadmap S4: square roots, lengths and the Level 2 theorem `pythagorean_dist` | 2026-12-27 |
 | [006-from-scratch-ordered-field](006-from-scratch-ordered-field/README.md) | Roadmap S3: order and inverses, so the reals are an ordered field | 2026-12-27 |
 | [005-from-scratch-reals](005-from-scratch-reals/README.md) | Roadmap S2: the reals as Cauchy sequences of rationals, a commutative ring containing `Rat` | 2026-12-27 |
