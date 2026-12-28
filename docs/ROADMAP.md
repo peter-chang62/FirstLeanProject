@@ -19,11 +19,12 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 - [S5: completeness](#s5-completeness)
 - [S6: Level 3 axioms and theorem](#s6-level-3-axioms-and-theorem)
 - [S7: model (are the axioms consistent?)](#s7-model-are-the-axioms-consistent)
+- [S8: reorganize for readability](#s8-reorganize-for-readability)
 - [Change log](#change-log)
 
 ## Next session
 
-**None planned.** S1 to S7 are done, so all three levels are complete. See [010](010-from-scratch-model/README.md) for the last one.
+**[S8: reorganize for readability](#s8-reorganize-for-readability).** S1 to S7 are done, so all three levels are complete ([010](010-from-scratch-model/README.md) is the last one). S8 proves nothing new. Its specification is the whole brief. Record it in `docs/011-reorganize/`.
 
 ## Decisions
 
@@ -41,6 +42,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | done | [009](009-from-scratch-level3/README.md) |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | done | [010](010-from-scratch-model/README.md) |
+| S8 | Reorganized repository: folders by subject, reading guide | S7 | not started | |
 
 A session that turns out too big is split (S2a, S2b) and the table updated.
 
@@ -160,6 +162,81 @@ Done. Source: [Model.lean](../FromScratch/FromScratch/Level3/Model.lean) (`coord
 
 Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_synthetic` applies to the right triangle.
 
+## S8: reorganize for readability
+
+The layout reflects the order the project was built in, not what is in it: `Level1/` and `Level3/` say nothing about their contents, there is no `Level2/` (its theorem sits in `Real/` beside the construction of the reals), two files hold several topics each, and the root README says only "Untitled". The goal is that a newcomer can see what is where and what to read first. Nothing new gets proved.
+
+The user decided: folders named by subject; reorganize and tidy, with no proof rewriting; the whole repository.
+
+### Rules
+
+- Theorem and definition statements stay the same. Proofs move but are not rewritten; only the edits a move forces.
+- One headline result is renamed: `pythagorean_synthetic` becomes `pythagorean_axiomatic`, to match its folder. `pythagorean_sq` and `pythagorean_dist` stay. Any other rename of an unclear name goes in the change log.
+- Use `git mv`. Commit after each step, each commit building.
+
+### Target layout of `FromScratch/FromScratch/`
+
+```
+Algebra/             CommRing, OrderedField, AbsoluteValue, Reflection, Int, Rat
+Reals/               RatAbs, Cauchy, Definition, Order, Inverse,
+                     Approximation, Sqrt, Completeness
+CoordinateGeometry/  Point, SquaredDistance, Distance
+AxiomaticGeometry/   Axioms, Basics, Supplement, RightAngle, Pythagorean,
+                     Model, Model/{Setup, Distance, Lines, Angles}
+```
+
+| Now | Becomes |
+| --- | --- |
+| `Level1/Point`, `Level1/Pythagorean` | `CoordinateGeometry/Point`, `SquaredDistance` |
+| `Real/Pythagorean` | `CoordinateGeometry/Distance` |
+| `Real/Basic`, `Field`, `Complete` | `Reals/Definition`, `Inverse` + `Approximation`, `Completeness` |
+| `Algebra/OrderedField` | split: interface and order facts, `AbsoluteValue`, `Reflection` |
+| `Level3/Pythagorean` | split: `Basics` (points, rays), `Supplement`, `RightAngle`, `Pythagorean` (foot and theorem) |
+| `Level3/Model` | split: `Model/*` by its section headings; `Model.lean` keeps `coordinatePlane` |
+
+The Lean namespaces (`FromScratch`, `Real`, `Model`, …) stay. Only module paths change. `AxiomaticGeometry/` apart from the model still imports only `Algebra/`.
+
+Traps when splitting `Model.lean`:
+
+- `grindRing` is a `local instance`. Make it `scoped` in `Model`, or re-enable it per file, so `grind` still cannot use it outside the model.
+- Private helpers used across the new files (`sub_x`, `sub_y`, `point_ext`, `dist_ne_zero`, `arms_ne_zero`, `dot_arm`) must lose `private`.
+- It imports the Level 3 theorem but should need only `Axioms`.
+
+### Tests
+
+Replace `Tests/Level1.lean` to `Level3.lean` with `Tests/{Algebra, CoordinateGeometry, Reals, AxiomaticGeometry}.lean`. Every existing check moves over; none is dropped or weakened.
+
+### Rest of the repository
+
+- `README.md`: what is proved (with Mathlib, and three ways from scratch), a map of the folders, a suggested reading order, how to build.
+- `FromScratch/README.md` (new): each folder, how they depend on each other, and why the name appears twice (package folder, then library).
+- Mathlib proof: move `Pythagorean.lean` and `PythagoreanTest.lean` into `WithMathlib/` using `srcDir` in `lakefile.toml`. Module names, `lake build` and CI stay as they are.
+- Package name `Untitled` becomes `Pythagoras` in `lakefile.toml` and `lake-manifest.json`.
+- Comments: replace "Level 1/2/3" with subject names; give every file a short header saying what it holds and what it builds on.
+- `CLAUDE.md`: architecture and commands for the new paths.
+- `docs/`: fix links in this file and the topic `README.md` files, update **Layout** and the gate paths, and say in [README.md](README.md) that these are working records, not needed to read the proofs. Numbered phase files are history and stay untouched.
+
+Out of scope: a CI step for `FromScratch/` (deferred by the user), and `scratch/`.
+
+### Order of work
+
+1. Record the baseline for the statement check below.
+2. Move and rename files and folders; fix imports.
+3. Split the long files.
+4. Reorganize the tests.
+5. Root files, READMEs, comments, `CLAUDE.md`, docs links.
+6. Record in `docs/011-reorganize/`, then the review (G6).
+
+### Gates
+
+All of [Gates for every session](#gates-for-every-session), plus:
+
+- **Statements unchanged:** before step 2, a script (kept outside the repository) imports every module and prints each public `FromScratch` declaration with its type. Run it again at the end and diff. The only differences allowed are the rename and formerly private helpers.
+- In `FromScratch/`: `lake clean`, then `lake build --wfail` and `lake test`.
+- At the root: `lake build`, `lake test` and `lake env lean WithMathlib/PythagoreanTest.lean`.
+- A search for `grind` or `omega` in `Algebra/`, `CoordinateGeometry/Point.lean` and `SquaredDistance.lean` finds no tactic calls.
+- Every relative link in the READMEs, this file and `CLAUDE.md` points to a file that exists.
+
 ## Change log
 
 - S0: roadmap created.
@@ -175,3 +252,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S5: added `Real.tendsTo_unique` beyond the gate, so the tests can show that not every number is a limit. No definition or statement changed.
 - S6: the proof takes a shorter route than planned. It shows that the feet of the altitude measured from `A` and from `B` are the same point and compares their coordinates, instead of placing that point halfway along a reflected segment and solving two absolute-value equations. No definition, axiom or statement changed.
 - S7: added `coordinatePlane_rightAngle_iff` beyond the gate: a right angle in the model is exactly a pair of orthogonal arms. The `grind` bridge is a local instance for the reals, ring classes only, so `OrderedField` did not need `inv_zero`. No definition, axiom or statement changed.
+- S8: added at the user's request after S7, to reorganize the repository for readability. It renames `pythagorean_synthetic` to `pythagorean_axiomatic`; no statement changes.
