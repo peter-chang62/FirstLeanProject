@@ -1,6 +1,7 @@
 /-
-Reflecting a number through another in an ordered field, and which side of a
-number others lie on. The geometry axioms use these on the coordinates of a line.
+Reflecting a number through another in an ordered field, which side of a
+number others lie on, and when two ways of measuring along a segment meet. The
+proofs about the geometry axioms use these on the coordinates of a line.
 
 Builds on `OrderedField.lean`.
 -/

@@ -2,8 +2,8 @@
 How close the rationals come to the reals: there are rationals as near as we
 like to every real, and some between zero and every positive real.
 
-Builds on `Inverse.lean`, which makes the reals an ordered field, so that they
-have an absolute value.
+Builds on `Inverse.lean`, which makes the reals an ordered field, and on
+`Algebra/AbsoluteValue.lean`, which then gives them an absolute value.
 -/
 import FromScratch.Algebra.AbsoluteValue
 import FromScratch.Reals.Inverse

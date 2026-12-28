@@ -24,7 +24,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**[S8: reorganize for readability](#s8-reorganize-for-readability).** S1 to S7 are done, so all three levels are complete ([010](010-from-scratch-model/README.md) is the last one). S8 proves nothing new. Its specification is the whole brief. Record it in `docs/011-reorganize/`.
+**[S8: reorganize for readability](#s8-reorganize-for-readability).** Everything is done except `CLAUDE.md`, which still describes the old layout and is a high review finding. Editing it needs the user's approval. The exact changes and the remaining steps are in [011](011-reorganize/README.md).
 
 ## Decisions
 
@@ -42,7 +42,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | done | [009](009-from-scratch-level3/README.md) |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | done | [010](010-from-scratch-model/README.md) |
-| S8 | Reorganized repository: folders by subject, reading guide | S7 | not started | |
+| S8 | Reorganized repository: folders by subject, reading guide | S7 | in progress | [011](011-reorganize/README.md) |
 
 A session that turns out too big is split (S2a, S2b) and the table updated.
 

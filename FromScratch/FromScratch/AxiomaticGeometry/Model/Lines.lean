@@ -2,7 +2,7 @@
 Lines of the coordinate plane, each with a ruler. A line is a base point and a
 direction of length one.
 
-Builds on `Distance.lean`.
+Builds on `Distance.lean` and `Algebra/AbsoluteValue.lean`.
 -/
 import FromScratch.Algebra.AbsoluteValue
 import FromScratch.AxiomaticGeometry.Model.Distance

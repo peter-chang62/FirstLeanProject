@@ -2,7 +2,7 @@
 Supplements of congruent angles are congruent, by Hilbert's three similar
 triangles.
 
-Builds on `Basics.lean`.
+Builds on `Basics.lean` and `Algebra/Reflection.lean`.
 -/
 import FromScratch.Algebra.Reflection
 import FromScratch.AxiomaticGeometry.Basics

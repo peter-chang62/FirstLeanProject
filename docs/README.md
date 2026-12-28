@@ -17,7 +17,9 @@ Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it 
 
 ### Active (work still open)
 
-None.
+| Topic | Summary | Updated |
+| --- | --- | --- |
+| [011-reorganize](011-reorganize/README.md) | Roadmap S8: folders by subject, READMEs. Waiting on the `CLAUDE.md` update | 2026-12-27 |
 
 ### Done (describes the current code)
 

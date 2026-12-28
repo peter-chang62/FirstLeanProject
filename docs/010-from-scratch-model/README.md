@@ -26,7 +26,7 @@ Lagrange's identity, `(u · v)² + (u × v)² = |u|² |v|²`, gives both the tri
 ## Things to know
 
 - A right angle in the model is exactly a pair of orthogonal arms (`coordinatePlane_rightAngle_iff`), so Level 3's right angle means the same as Level 1's.
-- `Model.grindRing` lets `grind` do ring algebra on the reals. It is `scoped`, so `grind` can use it only inside `namespace Model`.
+- `Model.grindRing` lets `grind` do ring algebra on the reals. It is `scoped`, so `grind` can use it only inside `namespace Model` or in a file that does `open FromScratch.Model`. No file does.
 - Inside `grind` goals, keep `dist` and inverses as plain variables (`generalize`), so that only ring arithmetic is left.
 
 ## History

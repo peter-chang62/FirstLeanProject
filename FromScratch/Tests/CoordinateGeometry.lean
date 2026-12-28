@@ -137,7 +137,6 @@ example : dist (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) *
 
 -- If any of these is weakened, this stops compiling.
 
--- If the theorem is weakened, this stops compiling.
 example {R : Type} [CommRing R] (A B C : Point R)
     (right : dot (A - C) (B - C) = 0) :
     distSq A B = distSq A C + distSq B C :=

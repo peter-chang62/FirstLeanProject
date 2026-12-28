@@ -4,7 +4,7 @@ triangles, and what a right angle is there. Two angles are congruent when their
 arms have non-zero length and their cosines agree, compared by
 cross-multiplying, so there is no division and no trigonometry.
 
-Builds on `Lines.lean`.
+Builds on `Lines.lean` and `Algebra/Reflection.lean`.
 -/
 import FromScratch.Algebra.Reflection
 import FromScratch.AxiomaticGeometry.Model.Lines
