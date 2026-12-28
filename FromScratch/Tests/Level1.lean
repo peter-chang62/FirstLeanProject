@@ -3,6 +3,7 @@ Tests for Level 1. Every check runs at compile time,
 so `lake test` fails if any of them stops holding.
 -/
 import FromScratch.Algebra.Int
+import FromScratch.Algebra.AbsoluteValue
 import FromScratch.Algebra.Rat
 import FromScratch.CoordinateGeometry.SquaredDistance
 

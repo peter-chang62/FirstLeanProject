@@ -6,6 +6,7 @@ The first half pins the statements. The second pins the coordinate model, which
 shows that the axioms are consistent, and checks examples in it.
 -/
 import FromScratch.AxiomaticGeometry.Model
+import FromScratch.AxiomaticGeometry.Pythagorean
 
 open FromScratch
 

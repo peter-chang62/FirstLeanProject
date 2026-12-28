@@ -7,7 +7,7 @@ numbers.
 A theorem from contradictory axioms proves nothing, so `Model.lean` builds
 these on the real coordinate plane.
 -/
-import FromScratch.Algebra.OrderedField
+import FromScratch.Algebra.AbsoluteValue
 
 namespace FromScratch
 

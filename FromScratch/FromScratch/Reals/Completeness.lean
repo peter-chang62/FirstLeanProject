@@ -3,7 +3,7 @@ Completeness: every Cauchy sequence of reals has a real limit, so repeating
 the construction of the reals on them would add nothing. The limit is built
 from a rational close to each term.
 -/
-import FromScratch.Reals.Inverse
+import FromScratch.Reals.Approximation
 
 namespace FromScratch
 
