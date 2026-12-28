@@ -2,9 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A small Lean 4 project: a Mathlib-based proof of the Pythagorean theorem. A Mathlib-free version is planned (see the docs index).
+A small Lean 4 project: a Mathlib-based proof of the Pythagorean theorem. A Mathlib-free version is planned.
 
 **Before starting non-trivial work, read [docs/README.md](docs/README.md)**, the index of past code sessions.
+
+For the Mathlib-free proof, [docs/ROADMAP.md](docs/ROADMAP.md) is the master plan: read it before starting, and update it before finishing.
 
 ## Commands
 

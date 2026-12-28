@@ -2,6 +2,8 @@
 
 ## How to read this
 
+Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it first for anything on the from-scratch proof.
+
 1. Scan the tables below. Start with **Active**, then **Done**.
 2. Open the `README.md` of the topic that matches your task. It describes the current state and is usually enough.
 3. Open numbered phase files only if you need the reasoning or history behind something.
@@ -11,15 +13,14 @@
 
 ### Active (work still open)
 
-| Topic | Summary | Updated |
-| --- | --- | --- |
-| [002-pythagorean-from-scratch](002-pythagorean-from-scratch/README.md) | Roadmap for a Mathlib-free proof at three levels, sessions S1–S7; no code yet, next is S1 | 2026-12-27 |
+None.
 
 ### Done (describes the current code)
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
 | [003-repo-cleanup](003-repo-cleanup/README.md) | Removed the starter program, `Untitled/` became the ignored `scratch/`, started git | 2026-12-27 |
+| [002-pythagorean-from-scratch](002-pythagorean-from-scratch/README.md) | Wrote and reviewed the [roadmap](ROADMAP.md) for a Mathlib-free proof | 2026-12-27 |
 | [001-pythagorean-proof](001-pythagorean-proof/README.md) | Mathlib setup, Pythagorean theorem proof, tests, `Main.lean` build fix | 2026-12-27 |
 
 ### Superseded
@@ -31,6 +32,7 @@ None.
 ```
 docs/
   README.md              this index
+  ROADMAP.md             master plan across sessions, updated by each one
   NNN-short-slug/        one folder per line of work, numbered in creation order
     README.md            current state of the topic
     01-plan.md
@@ -39,7 +41,8 @@ docs/
     04-implementation.md  further rounds keep counting up
 ```
 
-- A line of work can span several sessions. A follow-up goes in the same folder; unrelated work gets a new one.
+- Each session in [ROADMAP.md](ROADMAP.md) gets its own folder, and updates the roadmap before it ends.
+- Otherwise, a line of work can span several sessions. A follow-up goes in the same folder; unrelated work gets a new one.
 - Phase files are named `NN-plan.md`, `NN-implementation.md` or `NN-review.md`. They are history: add new ones rather than rewriting old ones.
 - The topic `README.md` is rewritten after each phase so that it always matches the code.
 - After each phase, update the topic's row in the index and move it between tables if its status changed. Keep the newest topic first in each table.
