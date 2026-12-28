@@ -24,7 +24,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**[S8: reorganize for readability](#s8-reorganize-for-readability).** Everything is done except `CLAUDE.md`, which still describes the old layout and is a high review finding. Editing it needs the user's approval. The exact changes and the remaining steps are in [011](011-reorganize/README.md).
+None planned. S1 to S8 are done: all three levels are proved, and the repository is organized by subject ([011](011-reorganize/README.md) is the last record). Building `FromScratch/` in CI is not covered: the user deferred it.
 
 ## Decisions
 
@@ -42,7 +42,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | done | [009](009-from-scratch-level3/README.md) |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | done | [010](010-from-scratch-model/README.md) |
-| S8 | Reorganized repository: folders by subject, reading guide | S7 | in progress | [011](011-reorganize/README.md) |
+| S8 | Reorganized repository: folders by subject, reading guide | S7 | done | [011](011-reorganize/README.md) |
 
 A session that turns out too big is split (S2a, S2b) and the table updated.
 
@@ -165,6 +165,8 @@ Done. Source: [Model.lean](../FromScratch/FromScratch/AxiomaticGeometry/Model.le
 Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_axiomatic` applies to the right triangle.
 
 ## S8: reorganize for readability
+
+Done, recorded in [011](011-reorganize/README.md). The rest of this section is the specification as approved, so it describes the repository as it was before.
 
 The layout reflects the order the project was built in, not what is in it: `Level1/` and `Level3/` say nothing about their contents, there is no `Level2/` (its theorem sits in `Real/` beside the construction of the reals), two files hold several topics each, and the root README says only "Untitled". The goal is that a newcomer can see what is where and what to read first. Nothing new gets proved.
 

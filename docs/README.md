@@ -17,14 +17,13 @@ Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it 
 
 ### Active (work still open)
 
-| Topic | Summary | Updated |
-| --- | --- | --- |
-| [011-reorganize](011-reorganize/README.md) | Roadmap S8: folders by subject, READMEs. Waiting on the `CLAUDE.md` update | 2026-12-27 |
+None.
 
 ### Done (describes the current code)
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [011-reorganize](011-reorganize/README.md) | Roadmap S8: folders named by subject, `WithMathlib/`, READMEs and a reading order | 2026-12-27 |
 | [010-from-scratch-model](010-from-scratch-model/README.md) | Roadmap S7: the coordinate plane satisfies the Level 3 axioms, which finishes Level 3 and the roadmap | 2026-12-27 |
 | [009-from-scratch-level3](009-from-scratch-level3/README.md) | Roadmap S6: geometry axioms without coordinates and the Level 3 theorem `pythagorean_axiomatic` (then `pythagorean_synthetic`) | 2026-12-27 |
 | [008-from-scratch-completeness](008-from-scratch-completeness/README.md) | Roadmap S5: completeness of the reals, which finishes Level 2 | 2026-12-27 |
