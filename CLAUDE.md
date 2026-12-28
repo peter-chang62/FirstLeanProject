@@ -33,7 +33,7 @@ There is no way to run a single test: tests are `example`s and `#guard_msgs` blo
 
 `PythagoreanTest.lean` → `Pythagorean.lean` → Mathlib: the proof and its tests. `lakefile.toml` names `PythagoreanTest` as the test driver. There is no executable.
 
-`FromScratch/`: `Tests/` → `FromScratch/Level1/` (squared distance, `pythagorean_sq`) → `FromScratch/Algebra/` (our own `CommRing` and `OrderedField`, with `Int` and `Rat` instances). Both libraries use `globs`, so every `.lean` file in them is built, imported or not. It takes no dependencies; [docs/ROADMAP.md](docs/ROADMAP.md) has its gates and proof style.
+`FromScratch/`: `Tests/` → `FromScratch/Level1/` (squared distance, `pythagorean_sq`) and `FromScratch/Real/` (the reals as Cauchy sequences, a `CommRing` so far) → `FromScratch/Algebra/` (our own `CommRing` and `OrderedField`, with `Int` and `Rat` instances). Both libraries use `globs`, so every `.lean` file in them is built, imported or not. It takes no dependencies; [docs/ROADMAP.md](docs/ROADMAP.md) has its gates and proof style.
 
 `scratch/` is the user's scratch folder. Leave it alone, even if its contents look wrong or broken. Git ignores it and no library includes it, so `lake build` and `lake test` never check it; nothing tracked may import from it.
 

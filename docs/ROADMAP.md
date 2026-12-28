@@ -23,11 +23,12 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S2: real numbers, ring structure.**
+**S3: ordered field.**
 
-- S1 is done. Its code is in `FromScratch/`; see [004](004-from-scratch-level1/README.md).
+- S1 and S2 are done. S2's code is in `FromScratch/FromScratch/Real/`; read [005](005-from-scratch-reals/README.md) for how to work with a real.
+- Build `OrderedField Real` on top of the existing `CommRing Real` instance.
+- The sequences use core's `Rat.abs`, not `FromScratch.abs`. A statement about the absolute value of a real uses the latter.
 - Facts that follow from the ring axioms go in the `FromScratch.CommRing` namespace, in [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean). Only `+` is registered for `ac_rfl`; register `*` there if needed.
-- The ban on `grind` and `omega` was for S1's files only (see [Proof style](#proof-style)).
 
 ## Decisions
 
@@ -39,7 +40,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | Session | Delivers | Needs | Status | Record |
 | --- | --- | --- | --- | --- |
 | S1 | Project scaffold, algebra interfaces, **Level 1 theorem** | none | done | [004](004-from-scratch-level1/README.md) |
-| S2 | Real numbers as a commutative ring | S1 | not started | none yet |
+| S2 | Real numbers as a commutative ring | S1 | done | [005](005-from-scratch-reals/README.md) |
 | S3 | Real numbers as an ordered field | S2 | not started | none yet |
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | not started | none yet |
 | S5 | Completeness: **Level 2 complete** | S3 | not started | none yet |
@@ -121,6 +122,8 @@ Gates:
 ## S2: real numbers, ring structure
 
 A real is a Cauchy sequence of rationals, up to "the difference tends to 0". Build an absolute value on `Rat` with the triangle inequality, show Cauchy sequences are bounded, define `+ × −` on the quotient, and the embedding `ofRat`.
+
+Done. Source: [Cauchy.lean](../FromScratch/FromScratch/Real/Cauchy.lean), [Basic.lean](../FromScratch/FromScratch/Real/Basic.lean) (`Real`, `ofRat`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
 
 Gates: `CommRing Real` instance; `ofRat` preserves `0 1 + ×` and is injective; `0 ≠ 1`; `pythagorean_sq` applies to `Point Real`.
 
@@ -224,3 +227,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S0: added "Dispute after, not before": telling the reviewer beforehand what not to flag would let the author downgrade findings in advance, while a dispute about a reported finding can be checked.
 - S1: added the empty root modules `FromScratch.lean` and `Tests.lean` and used the globs `FromScratch.*` and `Tests.*`. A glob of submodules only would have left a root file unbuilt, against G4.
 - S1: noted under S3 and S6 that `OrderedField` does not promise `0⁻¹ = 0`, which Lean's `grind` field class requires. No definition changed.
+- S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Real/RatAbs.lean)), instead of building one. No statement changed.
