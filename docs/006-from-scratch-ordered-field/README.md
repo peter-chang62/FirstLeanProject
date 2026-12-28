@@ -8,9 +8,10 @@ Session S3 of the [roadmap](../ROADMAP.md): order and inverses for the reals, gi
 
 ## Current state
 
-- [Real/Order.lean](../../FromScratch/FromScratch/Real/Order.lean): `CauSeq.Positive`, `Real.Pos`, `<` and `≤`, `ofRat_lt`, `ofRat_le`, `mk_eq_zero`.
-- [Real/Field.lean](../../FromScratch/FromScratch/Real/Field.lean): inverses, `instance : OrderedField Real`, `ofRat_inv`, `ofRat_div`, `exists_rat_near`, `exists_rat_pos_lt`.
-- [Tests/Level2.lean](../../FromScratch/Tests/Level2.lean) pins the statements, and checks that `1/(n+1)` is not a positive real although every term is positive.
+- [Reals/Order.lean](../../FromScratch/FromScratch/Reals/Order.lean): `CauSeq.Positive`, `Real.Pos`, `<` and `≤`, `ofRat_lt`, `ofRat_le`, `mk_eq_zero`.
+- [Reals/Inverse.lean](../../FromScratch/FromScratch/Reals/Inverse.lean): inverses, `instance : OrderedField Real`, `ofRat_inv`, `ofRat_div`.
+- [Reals/Approximation.lean](../../FromScratch/FromScratch/Reals/Approximation.lean): `exists_rat_near`, `exists_rat_pos_lt`.
+- [Tests/Reals.lean](../../FromScratch/Tests/Reals.lean) pins the statements, and checks that `1/(n+1)` is not a positive real although every term is positive.
 
 ## Things to know
 

@@ -8,8 +8,8 @@ A Lean 4 proof of the Pythagorean theorem with tests, installing Mathlib as need
 
 ## Current state
 
-- [Pythagorean.lean](../../Pythagorean.lean): `pythagorean (A B C : V) (h : ⟪A - C, B - C⟫ = 0) : dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2`, for any real inner product space `V`.
-- [PythagoreanTest.lean](../../PythagoreanTest.lean): 3-4-5 and 5-12-13 triangles, a zero-length leg, a non-right counterexample, agreement with Mathlib's angle-based theorem, and an axiom check.
+- [Pythagorean.lean](../../WithMathlib/Pythagorean.lean): `pythagorean (A B C : V) (h : ⟪A - C, B - C⟫ = 0) : dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2`, for any real inner product space `V`.
+- [PythagoreanTest.lean](../../WithMathlib/PythagoreanTest.lean): 3-4-5 and 5-12-13 triangles, a zero-length leg, a non-right counterexample, agreement with Mathlib's angle-based theorem, and an axiom check.
 - [lakefile.toml](../../lakefile.toml): Mathlib `v4.37.1`, both libraries, `testDriver`.
 - `lake build` and `lake test` pass locally.
 

@@ -1,5 +1,9 @@
 # Code session index
 
+These are working records of how the project was built. You do not need them to read the proofs: start from the [root README](../README.md) for that.
+
+Records and roadmap sessions from before the reorganization (S1 to S7) name the subjects by level. **Level 1** (squared distances) is now in `CoordinateGeometry/`, **Level 2** (the reals and lengths) in `Reals/` and `CoordinateGeometry/`, and **Level 3** (axioms) in `AxiomaticGeometry/`. The numbered phase files keep the paths of their time.
+
 ## How to read this
 
 Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it first for anything on the from-scratch proof.
@@ -20,7 +24,7 @@ None.
 | Topic | Summary | Updated |
 | --- | --- | --- |
 | [010-from-scratch-model](010-from-scratch-model/README.md) | Roadmap S7: the coordinate plane satisfies the Level 3 axioms, which finishes Level 3 and the roadmap | 2026-12-27 |
-| [009-from-scratch-level3](009-from-scratch-level3/README.md) | Roadmap S6: geometry axioms without coordinates and the Level 3 theorem `pythagorean_synthetic` | 2026-12-27 |
+| [009-from-scratch-level3](009-from-scratch-level3/README.md) | Roadmap S6: geometry axioms without coordinates and the Level 3 theorem `pythagorean_axiomatic` (then `pythagorean_synthetic`) | 2026-12-27 |
 | [008-from-scratch-completeness](008-from-scratch-completeness/README.md) | Roadmap S5: completeness of the reals, which finishes Level 2 | 2026-12-27 |
 | [007-from-scratch-square-roots](007-from-scratch-square-roots/README.md) | Roadmap S4: square roots, lengths and the Level 2 theorem `pythagorean_dist` | 2026-12-27 |
 | [006-from-scratch-ordered-field](006-from-scratch-ordered-field/README.md) | Roadmap S3: order and inverses, so the reals are an ordered field | 2026-12-27 |

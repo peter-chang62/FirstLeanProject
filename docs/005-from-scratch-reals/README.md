@@ -8,10 +8,10 @@ Session S2 of the [roadmap](../ROADMAP.md): real numbers built from Cauchy seque
 
 ## Current state
 
-- [Real/Basic.lean](../../FromScratch/FromScratch/Real/Basic.lean): `Real`, `ofRat` and `instance : CommRing Real`. `ofRat` preserves `0 1 + × − neg` and is injective.
-- [Real/Cauchy.lean](../../FromScratch/FromScratch/Real/Cauchy.lean): `IsCauchy`, `TendsZero`, `CauSeq` and its equivalence.
-- [Real/RatAbs.lean](../../FromScratch/FromScratch/Real/RatAbs.lean): the absolute value facts core lacks.
-- [Tests/Level2.lean](../../FromScratch/Tests/Level2.lean) pins the statements, applies `pythagorean_sq` to a 3-4-5 triangle, and checks that `1/(n+1)` equals `0` as a real.
+- [Reals/Definition.lean](../../FromScratch/FromScratch/Reals/Definition.lean): `Real`, `ofRat` and `instance : CommRing Real`. `ofRat` preserves `0 1 + × − neg` and is injective.
+- [Reals/Cauchy.lean](../../FromScratch/FromScratch/Reals/Cauchy.lean): `IsCauchy`, `TendsZero`, `CauSeq` and its equivalence.
+- [Reals/RatAbs.lean](../../FromScratch/FromScratch/Reals/RatAbs.lean): the absolute value facts core lacks.
+- [Tests/Reals.lean](../../FromScratch/Tests/Reals.lean) pins the statements and checks that `1/(n+1)` equals `0` as a real.
 
 ## Things to know
 

@@ -8,9 +8,9 @@ Session S7: show that the geometry axioms of [009](../009-from-scratch-level3/RE
 
 ## Current state
 
-- [Level3/Model.lean](../../FromScratch/FromScratch/Level3/Model.lean): `coordinatePlane : Geometry Real` and `coordinatePlane_rightAngle_iff`.
-- [Tests/Level3.lean](../../FromScratch/Tests/Level3.lean) pins the model's points, distance, lines and angle congruence, and checks the examples the roadmap asked for.
-- [Algebra/OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean) gained `le_of_mul_self_le`, `abs_mul_abs_self` and `mul_abs_comm_of_mul_pos`.
+- [AxiomaticGeometry/Model.lean](../../FromScratch/FromScratch/AxiomaticGeometry/Model.lean): `coordinatePlane : Geometry Real` and `coordinatePlane_rightAngle_iff`. The proofs of the axioms are in [Model/](../../FromScratch/FromScratch/AxiomaticGeometry/Model/).
+- [Tests/AxiomaticGeometry.lean](../../FromScratch/Tests/AxiomaticGeometry.lean) pins the model's points, distance, lines and angle congruence, and checks the examples the roadmap asked for.
+- [Algebra/OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean) gained `le_of_mul_self_le`, and [AbsoluteValue.lean](../../FromScratch/FromScratch/Algebra/AbsoluteValue.lean) gained `abs_mul_abs_self` and `mul_abs_comm_of_mul_pos`.
 
 ## The model
 
@@ -26,7 +26,7 @@ Lagrange's identity, `(u · v)² + (u × v)² = |u|² |v|²`, gives both the tri
 ## Things to know
 
 - A right angle in the model is exactly a pair of orthogonal arms (`coordinatePlane_rightAngle_iff`), so Level 3's right angle means the same as Level 1's.
-- `Model.grindRing` lets `grind` do ring algebra on the reals. It is `local` and ends with `namespace Model`, so `grind` cannot use it after that or in another file.
+- `Model.grindRing` lets `grind` do ring algebra on the reals. It is `scoped`, so `grind` can use it only inside `namespace Model`.
 - Inside `grind` goals, keep `dist` and inverses as plain variables (`generalize`), so that only ring arithmetic is left.
 
 ## History

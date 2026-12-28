@@ -8,10 +8,10 @@ Session S6 of the [roadmap](../ROADMAP.md): a Birkhoff/SMSG-style geometry witho
 
 ## Current state
 
-- [Level3/Axioms.lean](../../FromScratch/FromScratch/Level3/Axioms.lean): `Geometry F` and `Geometry.RightAngle`, exactly as the roadmap specified them.
-- [Level3/Pythagorean.lean](../../FromScratch/FromScratch/Level3/Pythagorean.lean): `pythagorean_synthetic`, and lemmas on the way: `rightAngle_symm`, `supplement` (supplements of congruent angles are congruent), `angleCong_supplement_of_rightAngle` and `foot` (the foot of the altitude).
-- [Tests/Level3.lean](../../FromScratch/Tests/Level3.lean) pins every axiom field through `Geometry.mk`, the definition of a right angle, and the theorem.
-- [Algebra/](../../FromScratch/FromScratch/Algebra/OrderedField.lean) gained general facts on positive numbers, reflections and `abs`.
+- [AxiomaticGeometry/Axioms.lean](../../FromScratch/FromScratch/AxiomaticGeometry/Axioms.lean): `Geometry F` and `Geometry.RightAngle`, exactly as the roadmap specified them.
+- [AxiomaticGeometry/Pythagorean.lean](../../FromScratch/FromScratch/AxiomaticGeometry/Pythagorean.lean): `pythagorean_axiomatic` and `foot` (the foot of the altitude). The lemmas on the way are beside it: `rightAngle_symm` and `angleCong_supplement_of_rightAngle` in [RightAngle.lean](../../FromScratch/FromScratch/AxiomaticGeometry/RightAngle.lean), and `supplement` (supplements of congruent angles are congruent) in [Supplement.lean](../../FromScratch/FromScratch/AxiomaticGeometry/Supplement.lean).
+- [Tests/AxiomaticGeometry.lean](../../FromScratch/Tests/AxiomaticGeometry.lean) pins every axiom field through `Geometry.mk`, the definition of a right angle, and the theorem.
+- `Algebra/` gained general facts on positive numbers ([OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean)), reflections ([Reflection.lean](../../FromScratch/FromScratch/Algebra/Reflection.lean)) and `abs` ([AbsoluteValue.lean](../../FromScratch/FromScratch/Algebra/AbsoluteValue.lean)).
 
 ## How the proof goes
 
@@ -26,7 +26,7 @@ Session S6 of the [roadmap](../ROADMAP.md): a Birkhoff/SMSG-style geometry witho
 
 ## Things to know
 
-- The model of the axioms is in [Level3/Model.lean](../../FromScratch/FromScratch/Level3/Model.lean), from S7. It shows they are consistent.
+- The model of the axioms is in [AxiomaticGeometry/Model.lean](../../FromScratch/FromScratch/AxiomaticGeometry/Model.lean), from S7. It shows they are consistent.
 - The axioms `dist_nonneg`, `dist_comm` and `dist_eq_zero` are used. The inequality `triangle` is not; only its equality case `triangle_eq` is.
 - No `grind` bridge was needed, and `OrderedField` still does not promise `0⁻¹ = 0`.
 - To give `angle_trans` explicit arguments, pass three points for the source angle, three for the middle and three for the target, then the two proofs.

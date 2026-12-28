@@ -28,7 +28,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Decisions
 
-- One project, `FromScratch/`, inside this repository folder, with a subfolder per level. Level 2 reuses Level 1's theorem, and Level 3's consistency check uses Level 2's real numbers, so separate projects would have to depend on or copy each other.
+- One project, `FromScratch/`, inside this repository folder, with a subfolder per subject. Level 2 reuses Level 1's theorem, and Level 3's consistency check uses Level 2's real numbers, so separate projects would have to depend on or copy each other.
 - Level 3 follows Birkhoff/SMSG: lengths are numbers and similar triangles are an axiom. A Euclid or Hilbert system without numbers is far more work.
 
 ## Status
@@ -89,12 +89,14 @@ FromScratch/
   lakefile.toml  lean-toolchain  .gitignore
   FromScratch.lean        empty root modules, so the globs cover them
   Tests.lean
-  FromScratch/Algebra/    CommRing, OrderedField, Int and Rat instances
-  FromScratch/Level1/     coordinates, squared distance
-  FromScratch/Real/       Level 2
-  FromScratch/Level3/     Axioms, Pythagorean, Model
-  Tests/                  one test file per level
+  FromScratch/Algebra/              CommRing, OrderedField, Int and Rat instances
+  FromScratch/Reals/                the reals as Cauchy sequences
+  FromScratch/CoordinateGeometry/   points, squared distance, distance
+  FromScratch/AxiomaticGeometry/    axioms, their theorem, and a model
+  Tests/                            one test file per folder
 ```
+
+The roadmap's three levels are by strength of claim, and the folders by subject: Level 1 (squared distances) and the lengths of Level 2 are in `CoordinateGeometry/`, the rest of Level 2 in `Reals/`, and Level 3 in `AxiomaticGeometry/`. [FromScratch/README.md](../FromScratch/README.md) describes each folder.
 
 ## Proof style
 
@@ -105,14 +107,14 @@ FromScratch/
 The algebra interfaces come first because Levels 2 and 3 plug into them. Subtraction, division and `<` must be fields of the interfaces: defining them generically clashes with Lean's own on `Int` and `Rat`.
 
 Done. Source:
-- Interfaces: [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean), [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) (with `abs`)
+- Interfaces: [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean), [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) (`abs` is in [AbsoluteValue.lean](../FromScratch/FromScratch/Algebra/AbsoluteValue.lean))
 - Instances: [Int.lean](../FromScratch/FromScratch/Algebra/Int.lean), [Rat.lean](../FromScratch/FromScratch/Algebra/Rat.lean)
-- Level 1: [Point.lean](../FromScratch/FromScratch/Level1/Point.lean), [Pythagorean.lean](../FromScratch/FromScratch/Level1/Pythagorean.lean) (`pythagorean_sq`, pinned in [Tests/Level1.lean](../FromScratch/Tests/Level1.lean))
+- Theorem: [Point.lean](../FromScratch/FromScratch/CoordinateGeometry/Point.lean), [SquaredDistance.lean](../FromScratch/FromScratch/CoordinateGeometry/SquaredDistance.lean) (`pythagorean_sq`, pinned in [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean))
 
 Gates:
 - `CommRing Int` and `OrderedField Rat` instances compile, so the interfaces can be satisfied.
 - Tests: known distances over `Rat` (`decide +kernel`), a 3-4-5 triangle meeting the hypothesis, a non-right triangle where the equation fails.
-- A search for `grind` or `omega` in `Algebra/` and `Level1/` finds no tactic calls.
+- A search for `grind` or `omega` in `Algebra/`, `CoordinateGeometry/Point.lean` and `SquaredDistance.lean` finds no tactic calls.
 - G4 shown once: a temporary `sorry` in an unimported file makes the build fail.
 - `CLAUDE.md` describes the new folder and its commands.
 
@@ -120,7 +122,7 @@ Gates:
 
 A real is a Cauchy sequence of rationals, up to "the difference tends to 0". Build an absolute value on `Rat` with the triangle inequality, show Cauchy sequences are bounded, define `+ × −` on the quotient, and the embedding `ofRat`.
 
-Done. Source: [Cauchy.lean](../FromScratch/FromScratch/Real/Cauchy.lean), [Basic.lean](../FromScratch/FromScratch/Real/Basic.lean) (`Real`, `ofRat`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
+Done. Source: [Cauchy.lean](../FromScratch/FromScratch/Reals/Cauchy.lean), [Definition.lean](../FromScratch/FromScratch/Reals/Definition.lean) (`Real`, `ofRat`), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean).
 
 Gates: `CommRing Real` instance; `ofRat` preserves `0 1 + ×` and is injective; `0 ≠ 1`; `pythagorean_sq` applies to `Point Real`.
 
@@ -128,7 +130,7 @@ Gates: `CommRing Real` instance; `ofRat` preserves `0 1 + ×` and is injective; 
 
 Positivity (eventually above some rational `ε > 0`), trichotomy, inverses of nonzero reals. Define `0⁻¹ = 0`, so that S6 can still add `inv_zero` to `OrderedField`.
 
-Done. Source: [Order.lean](../FromScratch/FromScratch/Real/Order.lean), [Field.lean](../FromScratch/FromScratch/Real/Field.lean) (`OrderedField Real`, `Real.inv_zero`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
+Done. Source: [Order.lean](../FromScratch/FromScratch/Reals/Order.lean), [Inverse.lean](../FromScratch/FromScratch/Reals/Inverse.lean) (`OrderedField Real`, `Real.inv_zero`), [Approximation.lean](../FromScratch/FromScratch/Reals/Approximation.lean) (rationals near every real), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean).
 
 Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arbitrarily close to every real; every positive real is above `ofRat ε` for some rational `ε > 0` (Archimedean, needed with S5 to certify the reals).
 
@@ -136,21 +138,21 @@ Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arb
 
 `sqrt x` comes from the sequence of rationals `sₙ ≥ 0` with `|sₙ² − max(xₙ,0)| ≤ 1/(n+1)`. It is Cauchy because `|a−b|² ≤ |a²−b²|` for `a, b ≥ 0`, so completeness is not needed here.
 
-Done. Source: [Sqrt.lean](../FromScratch/FromScratch/Real/Sqrt.lean) (`Real.sqrt`), [Pythagorean.lean](../FromScratch/FromScratch/Real/Pythagorean.lean) (`dist`, `pythagorean_dist`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
+Done. Source: [Sqrt.lean](../FromScratch/FromScratch/Reals/Sqrt.lean) (`Real.sqrt`), [Distance.lean](../FromScratch/FromScratch/CoordinateGeometry/Distance.lean) (`dist`, `pythagorean_dist`), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean) and [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean).
 
 Gates: `0 ≤ sqrt x`; `0 ≤ x → sqrt x * sqrt x = x`; uniqueness of the non-negative root; `sqrt 2 * sqrt 2 = 2` and `sqrt 2` is not `ofRat q` for any `q`; `dist = 5` on the 3-4-5 triangle. These reals are not computable, so tests are proofs, not `#guard`.
 
 ## S5: completeness
 
-Done. Source: [Complete.lean](../FromScratch/FromScratch/Real/Complete.lean) (`Real.IsCauchySeq`, `Real.TendsTo`, `Real.complete`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
+Done. Source: [Completeness.lean](../FromScratch/FromScratch/Reals/Completeness.lean) (`Real.IsCauchySeq`, `Real.TendsTo`, `Real.complete`), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean).
 
 Gate: every Cauchy sequence of reals (tolerances `ofRat ε`, `ε > 0`) has a real limit. Without this the construction is not shown to be the real numbers.
 
 ## S6: Level 3 axioms and theorem
 
-A Birkhoff/SMSG-style system: points, lines, lengths as numbers from an ordered field, and similar triangles. No coordinates; `Axioms.lean` and `Pythagorean.lean` import only `Algebra/`. This is not Euclid's or Hilbert's original system, which has no numbers and is far more work.
+A Birkhoff/SMSG-style system: points, lines, lengths as numbers from an ordered field, and similar triangles. No coordinates; apart from the model, `AxiomaticGeometry/` imports only `Algebra/`. This is not Euclid's or Hilbert's original system, which has no numbers and is far more work.
 
-Done. Source: [Axioms.lean](../FromScratch/FromScratch/Level3/Axioms.lean) (`Geometry`, `Geometry.RightAngle`), [Pythagorean.lean](../FromScratch/FromScratch/Level3/Pythagorean.lean) (`pythagorean_synthetic`), pinned in [Tests/Level3.lean](../FromScratch/Tests/Level3.lean). The proof route is in [009](009-from-scratch-level3/README.md).
+Done. Source: [Axioms.lean](../FromScratch/FromScratch/AxiomaticGeometry/Axioms.lean) (`Geometry`, `Geometry.RightAngle`), [Pythagorean.lean](../FromScratch/FromScratch/AxiomaticGeometry/Pythagorean.lean) (`pythagorean_axiomatic`), pinned in [Tests/AxiomaticGeometry.lean](../FromScratch/Tests/AxiomaticGeometry.lean). The proof route is in [009](009-from-scratch-level3/README.md).
 
 Gates: the axioms match the specification (or the change log says why not), and none mentions a squared length or a dot product; the theorem is proved. Level 3 is **not** complete until S7.
 
@@ -158,9 +160,9 @@ Gates: the axioms match the specification (or the change log says why not), and 
 
 A theorem from contradictory axioms proves nothing, so the axioms are built on the real coordinate plane.
 
-Done. Source: [Model.lean](../FromScratch/FromScratch/Level3/Model.lean) (`coordinatePlane`, `coordinatePlane_rightAngle_iff`), pinned in [Tests/Level3.lean](../FromScratch/Tests/Level3.lean).
+Done. Source: [Model.lean](../FromScratch/FromScratch/AxiomaticGeometry/Model.lean) (`coordinatePlane`, `coordinatePlane_rightAngle_iff`), pinned in [Tests/AxiomaticGeometry.lean](../FromScratch/Tests/AxiomaticGeometry.lean).
 
-Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_synthetic` applies to the right triangle.
+Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_axiomatic` applies to the right triangle.
 
 ## S8: reorganize for readability
 
@@ -247,9 +249,10 @@ All of [Gates for every session](#gates-for-every-session), plus:
 - S0: added "Dispute after, not before": telling the reviewer beforehand what not to flag would let the author downgrade findings in advance, while a dispute about a reported finding can be checked.
 - S1: added the empty root modules `FromScratch.lean` and `Tests.lean` and used the globs `FromScratch.*` and `Tests.*`. A glob of submodules only would have left a root file unbuilt, against G4.
 - S1: noted under S3 and S6 that `OrderedField` does not promise `0⁻¹ = 0`, which Lean's `grind` field class requires. No definition changed.
-- S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Real/RatAbs.lean)), instead of building one. No statement changed.
+- S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Reals/RatAbs.lean)), instead of building one. No statement changed.
 - S4: `Real.sqrt` is chosen from an existence proof, which builds the sequence described above, instead of being defined as that sequence, so nothing has to respect the quotient. `sqrt x = 0` for negative `x`, as the sequence gives. No statement changed.
 - S5: added `Real.tendsTo_unique` beyond the gate, so the tests can show that not every number is a limit. No definition or statement changed.
 - S6: the proof takes a shorter route than planned. It shows that the feet of the altitude measured from `A` and from `B` are the same point and compares their coordinates, instead of placing that point halfway along a reflected segment and solving two absolute-value equations. No definition, axiom or statement changed.
 - S7: added `coordinatePlane_rightAngle_iff` beyond the gate: a right angle in the model is exactly a pair of orthogonal arms. The `grind` bridge is a local instance for the reals, ring classes only, so `OrderedField` did not need `inv_zero`. No definition, axiom or statement changed.
 - S8: added at the user's request after S7, to reorganize the repository for readability. It renames `pythagorean_synthetic` to `pythagorean_axiomatic`; no statement changes.
+- S8: of the helpers the plan listed, `sub_x`, `sub_y`, `point_ext` and `dist_ne_zero` lost `private`. `arms_ne_zero` and `dot_arm` kept it, because splitting `Model.lean` by its section headings leaves all their uses in `Model/Angles.lean`. `Model.grindRing` is now `scoped` instead of `local`. No other declaration was renamed, and no statement changed.

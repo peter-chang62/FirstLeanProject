@@ -8,10 +8,10 @@ Session S5 of the [roadmap](../ROADMAP.md): every Cauchy sequence of reals has a
 
 ## Current state
 
-- [Real/Complete.lean](../../FromScratch/FromScratch/Real/Complete.lean): `Real.IsCauchySeq`, `Real.TendsTo`, `Real.complete`, `tendsTo_mk`, `tendsTo_unique`, `ofRat_abs`.
-- [Real/Field.lean](../../FromScratch/FromScratch/Real/Field.lean): `eventually_near_mk`, which says the terms of a sequence get close to the real it stands for.
-- [Algebra/OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean): general facts on `<` and `abs`, including the triangle inequality `abs_add_le` / `abs_sub_le`.
-- [Tests/Level2.lean](../../FromScratch/Tests/Level2.lean) pins the statements with the definitions written out, and shows a Cauchy sequence of rationals that tends to `√2`.
+- [Reals/Completeness.lean](../../FromScratch/FromScratch/Reals/Completeness.lean): `Real.IsCauchySeq`, `Real.TendsTo`, `Real.complete`, `tendsTo_mk`, `tendsTo_unique`, `ofRat_abs`.
+- [Reals/Approximation.lean](../../FromScratch/FromScratch/Reals/Approximation.lean): `eventually_near_mk`, which says the terms of a sequence get close to the real it stands for.
+- [Algebra/OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean) and [AbsoluteValue.lean](../../FromScratch/FromScratch/Algebra/AbsoluteValue.lean): general facts on `<` and `abs`, including the triangle inequality `abs_add_le` / `abs_sub_le`.
+- [Tests/Reals.lean](../../FromScratch/Tests/Reals.lean) pins the statements with the definitions written out, and shows a Cauchy sequence of rationals that tends to `√2`.
 
 ## Things to know
 

@@ -10,7 +10,7 @@ Session S1 of the [roadmap](../ROADMAP.md): a package with no dependencies, the 
 
 - [FromScratch/](../../FromScratch/lakefile.toml) is its own package. Run `lake build --wfail` and `lake test` inside it.
 - [CommRing](../../FromScratch/FromScratch/Algebra/CommRing.lean) and [OrderedField](../../FromScratch/FromScratch/Algebra/OrderedField.lean) are our own classes, with instances for [Int](../../FromScratch/FromScratch/Algebra/Int.lean) and [Rat](../../FromScratch/FromScratch/Algebra/Rat.lean). The instances use Lean's own operations, so ordinary `Int` and `Rat` values work with our lemmas.
-- [`pythagorean_sq`](../../FromScratch/FromScratch/Level1/Pythagorean.lean) holds over any commutative ring. [Tests/Level1.lean](../../FromScratch/Tests/Level1.lean) pins the statement and checks examples.
+- [`pythagorean_sq`](../../FromScratch/FromScratch/CoordinateGeometry/SquaredDistance.lean) holds over any commutative ring. [Tests/CoordinateGeometry.lean](../../FromScratch/Tests/CoordinateGeometry.lean) pins the statement and checks examples.
 
 ## Things to know
 
