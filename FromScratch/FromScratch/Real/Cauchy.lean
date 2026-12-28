@@ -79,6 +79,35 @@ theorem mul_bounded {f g : Nat → Rat} {B : Rat} (hB : 0 < B)
 
 end TendsZero
 
+/-! ### The tolerances `1, 1/2, 1/3, …` -/
+
+/-- `reciprocal n` is `1 / (n + 1)`: never zero, but tending to it. -/
+def reciprocal (n : Nat) : Rat := 1 / ((n : Rat) + 1)
+
+theorem reciprocal_pos (n : Nat) : 0 < reciprocal n := by
+  have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
+  unfold reciprocal
+  rw [Rat.div_def, Rat.one_mul]
+  exact Rat.inv_pos.mpr (by grind)
+
+theorem reciprocal_tendsZero : TendsZero reciprocal := by
+  intro ε hε
+  -- Any `n` past `1 / ε` will do.
+  refine ⟨(1 / ε).ceil.toNat, fun n hn => ?_⟩
+  have h1 : 1 / ε ≤ ((1 / ε).ceil : Rat) := Rat.le_ceil
+  have h2 : (1 / ε).ceil ≤ (n : Int) := by omega
+  have h3 : ((1 / ε).ceil : Rat) ≤ (n : Rat) := by exact_mod_cast h2
+  have hn0 : (0 : Rat) < (n : Rat) + 1 := by
+    have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
+    grind
+  rw [Rat.abs_of_nonneg (Rat.le_of_lt (reciprocal_pos n))]
+  apply Rat.lt_of_mul_lt_mul_right (c := (n : Rat) + 1) _ (Rat.le_of_lt hn0)
+  have cancel_n : reciprocal n * ((n : Rat) + 1) = 1 := Rat.div_mul_cancel (by grind)
+  have cancel_ε : 1 / ε * ε = 1 := Rat.div_mul_cancel (by grind)
+  have larger : 1 / ε < (n : Rat) + 1 := by grind
+  have := Rat.mul_lt_mul_of_pos_left larger hε
+  grind
+
 /-! ### Cauchy sequences are bounded, and closed under the operations -/
 
 /-- Finitely many terms have a common bound. -/

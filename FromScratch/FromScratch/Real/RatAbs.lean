@@ -45,4 +45,13 @@ theorem Rat.abs_mul (a b : Rat) : (a * b).abs = a.abs * b.abs := by
     | inr hb =>
       simpa only [flip_left, flip_right, Rat.abs_neg] using pos (-a) (-b) ha hb
 
+/-- Cutting off the negative part brings two rationals no further apart. -/
+theorem Rat.abs_max_zero_sub_le (a b : Rat) :
+    (max a 0 - max b 0).abs ≤ (a - b).abs := by
+  have cut : ∀ q : Rat, max q 0 = if q ≤ 0 then 0 else q := fun _ => rfl
+  rw [cut a, cut b]
+  unfold Rat.abs
+  repeat' split
+  all_goals grind
+
 end FromScratch

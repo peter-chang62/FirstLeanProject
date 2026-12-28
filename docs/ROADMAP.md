@@ -23,14 +23,12 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S4: square roots and lengths.**
+**S5: completeness.**
 
-- S1 to S3 are done. S3's code is in `FromScratch/FromScratch/Real/`; read [006](006-from-scratch-ordered-field/README.md) for how to work with the order and inverses, and [005](005-from-scratch-reals/README.md) for reals in general.
-- Still missing: if every term of a sequence is `≥ 0`, then `0 ≤` its real.
-- The proof that `1/(n+1)` tends to zero is in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean). The `sqrt` sequence uses that tolerance, so move it into the library.
-- `sqrt` can be chosen from an existence proof, as `⁻¹` is in [Field.lean](../FromScratch/FromScratch/Real/Field.lean), which avoids showing that it respects the quotient.
-- There are no general ordered field lemmas yet. Those that follow from the interface go in [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean), where `grind` and `omega` are not allowed.
-- For S5: it will need that `ofRat (a.seq m)` gets within any `ofRat ε` of `mk a` for all large `m`. `exists_rat_near` proves this for one `m`, inside its proof.
+- S1 to S4 are done. Read [005](005-from-scratch-reals/README.md) for reals, [006](006-from-scratch-ordered-field/README.md) for the order and inverses, and [007](007-from-scratch-square-roots/README.md) for square roots.
+- S5 will need that `ofRat (a.seq m)` gets within any `ofRat ε` of `mk a` for all large `m`. `exists_rat_near` in [Field.lean](../FromScratch/FromScratch/Real/Field.lean) proves this for one `m`, inside its proof.
+- The tolerances `1/(n+1)` are `reciprocal n`, in [Cauchy.lean](../FromScratch/FromScratch/Real/Cauchy.lean).
+- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) now has a few general lemmas. Add more there, without `grind` or `omega`.
 
 ## Decisions
 
@@ -44,7 +42,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S1 | Project scaffold, algebra interfaces, **Level 1 theorem** | none | done | [004](004-from-scratch-level1/README.md) |
 | S2 | Real numbers as a commutative ring | S1 | done | [005](005-from-scratch-reals/README.md) |
 | S3 | Real numbers as an ordered field | S2 | done | [006](006-from-scratch-ordered-field/README.md) |
-| S4 | Square roots, real lengths: **Level 2 theorem** | S3 | not started | none yet |
+| S4 | Square roots, real lengths: **Level 2 theorem** | S3 | done | [007](007-from-scratch-square-roots/README.md) |
 | S5 | Completeness: **Level 2 complete** | S3 | not started | none yet |
 | S6 | Geometry axioms and **Level 3 theorem** | S1 | not started | none yet |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | not started | none yet |
@@ -139,15 +137,9 @@ Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arb
 
 ## S4: square roots and lengths (Level 2 theorem)
 
-`sqrt x` is the sequence of rationals `sₙ ≥ 0` with `|sₙ² − max(xₙ,0)| ≤ 1/(n+1)`. It is Cauchy because `|a−b|² ≤ |a²−b²|` for `a, b ≥ 0`, so completeness is not needed here.
+`sqrt x` comes from the sequence of rationals `sₙ ≥ 0` with `|sₙ² − max(xₙ,0)| ≤ 1/(n+1)`. It is Cauchy because `|a−b|² ≤ |a²−b²|` for `a, b ≥ 0`, so completeness is not needed here.
 
-```lean
-noncomputable def dist (A B : Point Real) : Real := sqrt (distSq A B)
-
-theorem pythagorean_dist (A B C : Point Real)
-    (right : dot (A - C) (B - C) = 0) :
-    dist A B * dist A B = dist A C * dist A C + dist B C * dist B C := sorry
-```
+Done. Source: [Sqrt.lean](../FromScratch/FromScratch/Real/Sqrt.lean) (`Real.sqrt`), [Pythagorean.lean](../FromScratch/FromScratch/Real/Pythagorean.lean) (`dist`, `pythagorean_dist`), pinned in [Tests/Level2.lean](../FromScratch/Tests/Level2.lean).
 
 Gates: `0 ≤ sqrt x`; `0 ≤ x → sqrt x * sqrt x = x`; uniqueness of the non-negative root; `sqrt 2 * sqrt 2 = 2` and `sqrt 2` is not `ofRat q` for any `q`; `dist = 5` on the 3-4-5 triangle. These reals are not computable, so tests are proofs, not `#guard`.
 
@@ -218,6 +210,7 @@ A theorem from contradictory axioms proves nothing. Build `Geometry Real` on the
 - A line is a base point plus a unit direction.
 - Angles are congruent when all arms have non-zero length **and** the cosines agree (compared by cross-multiplying, no trigonometry). Without the arm condition `angle_trans` is false.
 - The equality case of the triangle inequality comes from Lagrange's identity.
+- The triangle inequality for `dist` also needs that squaring keeps the order of non-negative numbers (or that `sqrt` does). Neither lemma exists yet. `dist_comm` and `dist_eq_zero` follow from the lemmas S4 left.
 
 Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a right angle there and `(1,0), (0,0), (1,1)` is not; the distance from `(0,0)` to `(3,4)` is 5; `pythagorean_synthetic` applies to the right triangle.
 
@@ -232,3 +225,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S1: added the empty root modules `FromScratch.lean` and `Tests.lean` and used the globs `FromScratch.*` and `Tests.*`. A glob of submodules only would have left a root file unbuilt, against G4.
 - S1: noted under S3 and S6 that `OrderedField` does not promise `0⁻¹ = 0`, which Lean's `grind` field class requires. No definition changed.
 - S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Real/RatAbs.lean)), instead of building one. No statement changed.
+- S4: `Real.sqrt` is chosen from an existence proof, which builds the sequence described above, instead of being defined as that sequence, so nothing has to respect the quotient. `sqrt x = 0` for negative `x`, as the sequence gives. No statement changed.

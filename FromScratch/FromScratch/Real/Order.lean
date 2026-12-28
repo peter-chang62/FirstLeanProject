@@ -182,6 +182,40 @@ theorem mul_nonneg {x y : Real} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 ≤ x * y := b
     | inr e => exact Or.inr (by rw [← e, CommRing.mul_zero])
     | inl hy => exact Or.inl (pos_iff.mpr (pos_mul (pos_iff.mp hx) (pos_iff.mp hy)))
 
+/-! ### The order, seen in the terms of a sequence -/
+
+/-- A sequence with no negative term stands for a non-negative real. -/
+theorem mk_nonneg {a : CauSeq} (h : ∀ n, 0 ≤ a.seq n) : 0 ≤ mk a := by
+  cases le_total 0 (mk a) with
+  | inl le => exact le
+  | inr le =>
+    cases le with
+    | inr zero => exact Or.inr zero.symm
+    | inl negative =>
+      -- The terms of `0 - a` would be eventually above some `δ > 0`.
+      obtain ⟨δ, hδ, N, hN⟩ := negative
+      have above : δ ≤ 0 + -a.seq N := hN N (Nat.le_refl N)
+      have := h N
+      grind
+
+/-- Conversely, the terms for a non-negative real are eventually above `-ε`,
+though they may all be negative. -/
+theorem eventually_neg_lt_of_nonneg {a : CauSeq} (h : 0 ≤ mk a) {ε : Rat}
+    (hε : 0 < ε) : ∃ N, ∀ n, N ≤ n → -ε < a.seq n := by
+  cases h with
+  | inl positive =>
+    obtain ⟨δ, hδ, N, hN⟩ := pos_iff.mp positive
+    refine ⟨N, fun n hn => ?_⟩
+    have := hN n hn
+    grind
+  | inr zero =>
+    have null : CauSeq.Equiv (CauSeq.const 0) a := exact zero
+    obtain ⟨N, hN⟩ := null ε hε
+    refine ⟨N, fun n hn => ?_⟩
+    have close : (0 - a.seq n).abs < ε := hN n hn
+    have := Rat.bounds_of_abs_lt close
+    grind
+
 /-! ### The embedding of the rationals keeps the order -/
 
 theorem pos_ofRat (q : Rat) : Pos (ofRat q) ↔ 0 < q := by

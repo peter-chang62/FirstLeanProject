@@ -6,7 +6,7 @@ Equality of reals cannot be decided by computing, so the checks are proofs.
 -/
 import FromScratch.Algebra.Rat
 import FromScratch.Level1.Pythagorean
-import FromScratch.Real.Field
+import FromScratch.Real.Pythagorean
 
 open FromScratch
 
@@ -42,33 +42,7 @@ example : ¬ TendsZero (fun _ => 1) := by
 
 /-! ### Different sequences can be the same real -/
 
-/-- `1, 1/2, 1/3, …` is never zero. -/
-def reciprocal (n : Nat) : Rat := 1 / ((n : Rat) + 1)
-
-theorem reciprocal_pos (n : Nat) : 0 < reciprocal n := by
-  have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-  unfold reciprocal
-  rw [Rat.div_def, Rat.one_mul]
-  exact Rat.inv_pos.mpr (by grind)
-
-theorem reciprocal_tendsZero : TendsZero reciprocal := by
-  intro ε hε
-  -- Any `n` past `1 / ε` will do.
-  refine ⟨(1 / ε).ceil.toNat, fun n hn => ?_⟩
-  have h1 : 1 / ε ≤ ((1 / ε).ceil : Rat) := Rat.le_ceil
-  have h2 : (1 / ε).ceil ≤ (n : Int) := by omega
-  have h3 : ((1 / ε).ceil : Rat) ≤ (n : Rat) := by exact_mod_cast h2
-  have hn0 : (0 : Rat) < (n : Rat) + 1 := by
-    have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-    grind
-  rw [Rat.abs_of_nonneg (Rat.le_of_lt (reciprocal_pos n))]
-  apply Rat.lt_of_mul_lt_mul_right (c := (n : Rat) + 1) _ (Rat.le_of_lt hn0)
-  have cancel_n : reciprocal n * ((n : Rat) + 1) = 1 := Rat.div_mul_cancel (by grind)
-  have cancel_ε : 1 / ε * ε = 1 := Rat.div_mul_cancel (by grind)
-  have larger : 1 / ε < (n : Rat) + 1 := by grind
-  have := Rat.mul_lt_mul_of_pos_left larger hε
-  grind
-
+-- `reciprocal` is `1, 1/2, 1/3, …`, which is never zero.
 theorem reciprocal_isCauchy : IsCauchy reciprocal := by
   intro ε hε
   obtain ⟨N, hN⟩ := reciprocal_tendsZero (ε / 2) (by grind)
@@ -144,7 +118,7 @@ example : Real.ofRat 25 ≠ 0 := fun h =>
   absurd (Real.ofRat_injective (q := 0) h) (by decide +kernel)
 
 -- Without the right angle the equation is false.
-example : distSq (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) ≠
+theorem not_right_distSq : distSq (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) ≠
     distSq (realPoint ⟨1, 0⟩) (realPoint ⟨0, 0⟩) +
       distSq (realPoint ⟨1, 1⟩) (realPoint ⟨0, 0⟩) := by
   rw [distSq_realPoint, distSq_realPoint, distSq_realPoint, ← Real.ofRat_add]
@@ -193,6 +167,113 @@ example : Real.ofRat 2 * (Real.ofRat 2)⁻¹ = 1 :=
   OrderedField.mul_inv_cancel _ fun h =>
     absurd (Real.ofRat_injective (q := 0) h) (by decide +kernel)
 
+/-! ### Square roots -/
+
+-- `√2` squares to `2` …
+example : Real.sqrt (Real.ofRat 2) * Real.sqrt (Real.ofRat 2) = Real.ofRat 2 := by
+  refine Real.sqrt_mul_sqrt ?_
+  rw [← Real.ofRat_zero, Real.ofRat_le]
+  decide +kernel
+
+-- No square of a natural is twice another, apart from `0`: halve and repeat.
+theorem nat_sq_ne_two_mul_sq (a : Nat) : ∀ b, a * a = 2 * (b * b) → b = 0 := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b h
+    have even : ∀ n m : Nat, n * n = 2 * m → ∃ k, n = 2 * k := by
+      intro n m e
+      have parity : (n * n) % 2 = 0 := by omega
+      rw [Nat.mul_mod] at parity
+      refine ⟨n / 2, ?_⟩
+      cases Nat.mod_two_eq_zero_or_one n with
+      | inl h0 => omega
+      | inr h1 =>
+        rw [h1] at parity
+        exact absurd parity (by decide)
+    by_cases ha : a = 0
+    · subst ha
+      have square : b * b = 0 := by omega
+      exact (Nat.mul_eq_zero.mp square).elim id id
+    · obtain ⟨k, hk⟩ := even a _ h
+      have half : b * b = 2 * (k * k) := by
+        have e : a * a = 2 * (2 * (k * k)) := by rw [hk]; ac_rfl
+        omega
+      obtain ⟨j, hj⟩ := even b _ half
+      have again : k * k = 2 * (j * j) := by
+        have e : b * b = 2 * (2 * (j * j)) := by rw [hj]; ac_rfl
+        omega
+      have zero := ih k (by omega) j again
+      omega
+
+-- So no rational squares to `2` …
+theorem rat_mul_self_ne_two (q : Rat) : q * q ≠ 2 := by
+  intro h
+  have den_ne : (q.den : Rat) ≠ 0 := by exact_mod_cast q.den_nz
+  have numerator : q * (q.den : Rat) = (q.num : Rat) := by
+    have e : (q.num : Rat) / (q.den : Rat) = q := by
+      rw [← Rat.intCast_natCast, ← Rat.divInt_eq_div, Rat.num_divInt_den]
+    have cancel := Rat.div_mul_cancel (a := (q.num : Rat)) den_ne
+    rwa [e] at cancel
+  -- Clear the denominator: `num² = 2 den²`, first in `Rat`, then in `Nat`.
+  have cleared : (q.num : Rat) * (q.num : Rat) =
+      2 * ((q.den : Rat) * (q.den : Rat)) := by
+    rw [← numerator, ← h]
+    grind
+  have inInt : q.num * q.num = 2 * ((q.den : Int) * (q.den : Int)) := by
+    exact_mod_cast cleared
+  have inNat : q.num.natAbs * q.num.natAbs = 2 * (q.den * q.den) := by
+    have := congrArg Int.natAbs inInt
+    simpa [Int.natAbs_mul] using this
+  exact q.den_nz (nat_sq_ne_two_mul_sq _ _ inNat)
+
+-- … and `√2` is not a rational.
+theorem sqrt_two_irrational (q : Rat) :
+    Real.sqrt (Real.ofRat 2) ≠ Real.ofRat q := by
+  intro h
+  have nonneg : (0 : Real) ≤ Real.ofRat 2 := by
+    rw [← Real.ofRat_zero, Real.ofRat_le]
+    decide +kernel
+  have square := Real.sqrt_mul_sqrt nonneg
+  rw [h, ← Real.ofRat_mul] at square
+  exact rat_mul_self_ne_two q (Real.ofRat_injective square)
+
+example : Real.sqrt 0 = 0 := Real.sqrt_of_nonpos (Real.le_refl 0)
+
+-- A negative number gets `0`, not a root.
+example : Real.sqrt (Real.ofRat (-1)) = 0 := by
+  refine Real.sqrt_of_nonpos ?_
+  rw [← Real.ofRat_zero, Real.ofRat_le]
+  decide +kernel
+
+/-! ### Pythagoras for lengths -/
+
+-- The hypotenuse of the 3-4-5 triangle has length 5.
+example : dist (realPoint ⟨3, 0⟩) (realPoint ⟨0, 4⟩) = Real.ofRat 5 := by
+  refine Real.sqrt_unique ?_ ?_
+  · rw [← Real.ofRat_zero, Real.ofRat_le]
+    decide +kernel
+  · rw [← Real.ofRat_mul, distSq_realPoint]
+    exact congrArg Real.ofRat (by decide +kernel)
+
+-- The theorem applies to it.
+example : dist (realPoint ⟨3, 0⟩) (realPoint ⟨0, 4⟩) *
+      dist (realPoint ⟨3, 0⟩) (realPoint ⟨0, 4⟩) =
+    dist (realPoint ⟨3, 0⟩) (realPoint ⟨0, 0⟩) *
+        dist (realPoint ⟨3, 0⟩) (realPoint ⟨0, 0⟩) +
+      dist (realPoint ⟨0, 4⟩) (realPoint ⟨0, 0⟩) *
+        dist (realPoint ⟨0, 4⟩) (realPoint ⟨0, 0⟩) :=
+  pythagorean_dist _ _ _ right_345
+
+-- Without the right angle the equation for lengths is false too.
+example : dist (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) *
+      dist (realPoint ⟨1, 0⟩) (realPoint ⟨1, 1⟩) ≠
+    dist (realPoint ⟨1, 0⟩) (realPoint ⟨0, 0⟩) *
+        dist (realPoint ⟨1, 0⟩) (realPoint ⟨0, 0⟩) +
+      dist (realPoint ⟨1, 1⟩) (realPoint ⟨0, 0⟩) *
+        dist (realPoint ⟨1, 1⟩) (realPoint ⟨0, 0⟩) := by
+  rw [dist_mul_self, dist_mul_self, dist_mul_self]
+  exact not_right_distSq
+
 /-! ### The headline statements, restated -/
 
 -- If any of these is weakened, this stops compiling.
@@ -224,6 +305,30 @@ example (x : Real) (hx : 0 < x) : ∃ ε : Rat, 0 < ε ∧ Real.ofRat ε < x :=
 example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
     distSq A B = distSq A C + distSq B C :=
   pythagorean_sq A B C right
+
+example (a : CauSeq) (h : ∀ n, 0 ≤ a.seq n) : 0 ≤ Real.mk a := Real.mk_nonneg h
+-- These two hold in every ordered field, not only in the reals.
+example {F : Type} [OrderedField F] (a b : F) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : a * a = b * b) : a = b :=
+  OrderedField.mul_self_inj ha hb h
+example {F : Type} [OrderedField F] (A B : Point F) : 0 ≤ distSq A B :=
+  distSq_nonneg A B
+
+example (x : Real) : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
+example (x : Real) (hx : 0 ≤ x) : Real.sqrt x * Real.sqrt x = x :=
+  Real.sqrt_mul_sqrt hx
+example (x y : Real) (hy : 0 ≤ y) (h : y * y = x) : Real.sqrt x = y :=
+  Real.sqrt_unique hy h
+example (x : Real) (hx : x ≤ 0) : Real.sqrt x = 0 := Real.sqrt_of_nonpos hx
+
+-- `dist` is the root of the squared distance, not something easier.
+example (A B : Point Real) : dist A B = Real.sqrt (distSq A B) := rfl
+example (A B : Point Real) : 0 ≤ dist A B := dist_nonneg A B
+example (A B : Point Real) : dist A B * dist A B = distSq A B := dist_mul_self A B
+
+example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
+    dist A B * dist A B = dist A C * dist A C + dist B C * dist B C :=
+  pythagorean_dist A B C right
 
 /-! ### No `sorry`, no extra axioms -/
 
@@ -294,3 +399,43 @@ example (A B C : Point Real) (right : dot (A - C) (B - C) = 0) :
 /-- info: 'FromScratch.Real.exists_rat_pos_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Real.exists_rat_pos_lt
+
+/-- info: 'FromScratch.Real.mk_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.mk_nonneg
+
+/-- info: 'FromScratch.OrderedField.mul_self_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrderedField.mul_self_inj
+
+/-- info: 'FromScratch.Real.sqrt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.sqrt_nonneg
+
+/-- info: 'FromScratch.Real.sqrt_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.sqrt_mul_sqrt
+
+/-- info: 'FromScratch.Real.sqrt_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.sqrt_unique
+
+/-- info: 'FromScratch.Real.sqrt_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Real.sqrt_of_nonpos
+
+/-- info: 'FromScratch.dist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms dist_nonneg
+
+/-- info: 'FromScratch.dist_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms dist_mul_self
+
+/-- info: 'FromScratch.pythagorean_dist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms pythagorean_dist
+
+/-- info: 'sqrt_two_irrational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms sqrt_two_irrational
