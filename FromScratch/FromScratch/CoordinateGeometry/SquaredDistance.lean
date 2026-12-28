@@ -1,7 +1,7 @@
 /-
 The Pythagorean theorem for squared distances, over any commutative ring.
 -/
-import FromScratch.Level1.Point
+import FromScratch.CoordinateGeometry.Point
 
 namespace FromScratch
 

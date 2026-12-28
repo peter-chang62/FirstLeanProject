@@ -1,8 +1,8 @@
 /-
 Distance in the real plane, and the Pythagorean theorem for lengths.
 -/
-import FromScratch.Level1.Pythagorean
-import FromScratch.Real.Sqrt
+import FromScratch.CoordinateGeometry.SquaredDistance
+import FromScratch.Reals.Sqrt
 
 namespace FromScratch
 

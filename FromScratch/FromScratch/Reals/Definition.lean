@@ -3,7 +3,7 @@ The real numbers: Cauchy sequences of rationals, up to "the difference tends
 to zero". They form a commutative ring containing a copy of the rationals.
 -/
 import FromScratch.Algebra.CommRing
-import FromScratch.Real.Cauchy
+import FromScratch.Reals.Cauchy
 
 namespace FromScratch
 

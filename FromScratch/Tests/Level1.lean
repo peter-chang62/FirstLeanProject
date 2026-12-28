@@ -4,7 +4,7 @@ so `lake test` fails if any of them stops holding.
 -/
 import FromScratch.Algebra.Int
 import FromScratch.Algebra.Rat
-import FromScratch.Level1.Pythagorean
+import FromScratch.CoordinateGeometry.SquaredDistance
 
 open FromScratch
 

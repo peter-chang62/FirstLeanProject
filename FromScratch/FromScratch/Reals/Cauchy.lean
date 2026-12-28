@@ -2,7 +2,7 @@
 Cauchy sequences of rationals, the raw material for the real numbers: when two
 of them count as the same, and why sums, negatives and products stay Cauchy.
 -/
-import FromScratch.Real.RatAbs
+import FromScratch.Reals.RatAbs
 
 namespace FromScratch
 

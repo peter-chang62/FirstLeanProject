@@ -5,9 +5,9 @@ so `lake test` fails if any of them stops holding.
 Equality of reals cannot be decided by computing, so the checks are proofs.
 -/
 import FromScratch.Algebra.Rat
-import FromScratch.Level1.Pythagorean
-import FromScratch.Real.Complete
-import FromScratch.Real.Pythagorean
+import FromScratch.CoordinateGeometry.SquaredDistance
+import FromScratch.Reals.Completeness
+import FromScratch.CoordinateGeometry.Distance
 
 open FromScratch
 

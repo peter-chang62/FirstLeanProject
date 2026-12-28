@@ -3,7 +3,7 @@ The order on the reals. A real is positive when the terms of its sequence are
 eventually above some positive rational. Four facts about positivity (sums,
 products, zero, and the three-way split) give the whole order.
 -/
-import FromScratch.Real.Basic
+import FromScratch.Reals.Definition
 
 namespace FromScratch
 

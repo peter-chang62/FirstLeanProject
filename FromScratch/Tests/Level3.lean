@@ -5,7 +5,7 @@ so `lake test` fails if any of them stops holding.
 The first half pins the statements. The second pins the coordinate model, which
 shows that the axioms are consistent, and checks examples in it.
 -/
-import FromScratch.Level3.Model
+import FromScratch.AxiomaticGeometry.Model
 
 open FromScratch
 
@@ -57,7 +57,7 @@ example {F : Type} [OrderedField F] (G : Geometry F) (A O B : G.Point) :
 example {F : Type} [OrderedField F] (G : Geometry F) (A B C : G.Point)
     (hA : A ≠ C) (hB : B ≠ C) (right : G.RightAngle A C B) :
     G.dist A B * G.dist A B = G.dist A C * G.dist A C + G.dist B C * G.dist B C :=
-  pythagorean_synthetic G A B C hA hB right
+  pythagorean_axiomatic G A B C hA hB right
 
 /-! ### The coordinate plane is a model -/
 
@@ -130,18 +130,18 @@ example : coordinatePlane.dist (⟨Real.ofRat 0, Real.ofRat 0⟩ : Point Real)
       ← Real.ofRat_mul, ← Real.ofRat_add]
     exact congrArg Real.ofRat (by decide +kernel)
 
--- The synthetic theorem applies to the right triangle.
+-- The axiomatic theorem applies to the right triangle.
 example : coordinatePlane.dist east north * coordinatePlane.dist east north =
     coordinatePlane.dist east origin * coordinatePlane.dist east origin +
       coordinatePlane.dist north origin * coordinatePlane.dist north origin :=
-  pythagorean_synthetic coordinatePlane east north origin east_ne_origin north_ne_origin
+  pythagorean_axiomatic coordinatePlane east north origin east_ne_origin north_ne_origin
     right_east_north
 
 /-! ### No `sorry`, no extra axioms -/
 
-/-- info: 'FromScratch.pythagorean_synthetic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'FromScratch.pythagorean_axiomatic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms pythagorean_synthetic
+#print axioms pythagorean_axiomatic
 
 /-- info: 'FromScratch.coordinatePlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

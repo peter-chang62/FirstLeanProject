@@ -9,8 +9,8 @@ there is no division and no trigonometry.
 
 `grind` does the polynomial identities here, and nothing else.
 -/
-import FromScratch.Level3.Pythagorean
-import FromScratch.Real.Pythagorean
+import FromScratch.AxiomaticGeometry.Pythagorean
+import FromScratch.CoordinateGeometry.Distance
 
 namespace FromScratch
 

@@ -3,7 +3,7 @@ Inverses of reals, which makes them an ordered field. Also how close the
 rationals come: to every real, and between zero and every positive real.
 -/
 import FromScratch.Algebra.OrderedField
-import FromScratch.Real.Order
+import FromScratch.Reals.Order
 
 namespace FromScratch
 

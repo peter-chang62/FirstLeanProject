@@ -7,7 +7,7 @@ triangles give the foot twice, at distance `b²/c` from `A` and at distance
 
 Below, the *reflection* of `pt l x` through `pt l y` is `pt l (y + y - x)`.
 -/
-import FromScratch.Level3.Axioms
+import FromScratch.AxiomaticGeometry.Axioms
 
 namespace FromScratch
 
@@ -378,7 +378,7 @@ end Geometry
 /-- **Pythagorean theorem, Level 3.** In any geometry satisfying the axioms, if
 the angle at `C` of the triangle `A B C` is right, then the square of `AB` is the
 sum of the squares of `AC` and `BC`. -/
-theorem pythagorean_synthetic {F : Type} [OrderedField F] (G : Geometry F) (A B C : G.Point)
+theorem pythagorean_axiomatic {F : Type} [OrderedField F] (G : Geometry F) (A B C : G.Point)
     (hA : A ≠ C) (hB : B ≠ C) (right : G.RightAngle A C B) :
     G.dist A B * G.dist A B = G.dist A C * G.dist A C + G.dist B C * G.dist B C := by
   -- `A` and `B` differ, so they span a line `m`.
