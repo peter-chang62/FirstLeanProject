@@ -3,6 +3,8 @@ Tests for the algebra interfaces, the ordered-field facts and the absolute value
 
 Every check runs at compile time, so `lake test` fails if any of them stops
 holding.
+
+Builds on `FromScratch/Algebra/`.
 -/
 import FromScratch.Algebra.AbsoluteValue
 import FromScratch.Algebra.Int

@@ -4,6 +4,8 @@ Tests for the geometry from axioms, and for its coordinate model.
 Every check runs at compile time, so `lake test` fails if any of them stops
 holding. The first half pins the statements. The second pins the coordinate
 model, which shows that the axioms are consistent, and checks examples in it.
+
+Builds on `FromScratch/AxiomaticGeometry/`.
 -/
 import FromScratch.AxiomaticGeometry.Model
 import FromScratch.AxiomaticGeometry.Pythagorean

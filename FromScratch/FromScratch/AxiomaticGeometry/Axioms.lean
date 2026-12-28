@@ -6,6 +6,8 @@ numbers.
 
 A theorem from contradictory axioms proves nothing, so `Model.lean` builds
 these on the real coordinate plane.
+
+Builds on `Algebra/` only.
 -/
 import FromScratch.Algebra.AbsoluteValue
 

@@ -1,6 +1,8 @@
 /-
 Cauchy sequences of rationals, the raw material for the real numbers: when two
 of them count as the same, and why sums, negatives and products stay Cauchy.
+
+Builds on `RatAbs.lean`.
 -/
 import FromScratch.Reals.RatAbs
 

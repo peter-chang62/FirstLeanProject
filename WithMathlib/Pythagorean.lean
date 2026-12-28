@@ -1,5 +1,7 @@
 /-
 The Pythagorean theorem, for points in any real inner product space.
+
+Builds on Mathlib's inner product spaces.
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic
 

@@ -3,6 +3,8 @@ Tests for points, squared distance and distance in the coordinate plane.
 
 Every check runs at compile time, so `lake test` fails if any of them stops
 holding.
+
+Builds on `FromScratch/CoordinateGeometry/`.
 -/
 import FromScratch.Algebra.Int
 import FromScratch.Algebra.Rat

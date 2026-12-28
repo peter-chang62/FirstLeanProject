@@ -1,6 +1,8 @@
 /-
 Tests for `pythagorean`. Every check runs at compile time,
 so `lake test` fails if any of them stops holding.
+
+Builds on `Pythagorean.lean` and Mathlib's Euclidean geometry.
 -/
 import Pythagorean
 import Mathlib.Analysis.InnerProductSpace.PiL2

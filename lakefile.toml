@@ -1,13 +1,17 @@
-name = "Untitled"
+name = "Pythagoras"
 version = "0.1.0"
 defaultTargets = ["Pythagorean"]
 testDriver = "PythagoreanTest"
 
+# The sources are in `WithMathlib/`; `FromScratch/` is a package of its own.
+
 [[lean_lib]]
 name = "Pythagorean"
+srcDir = "WithMathlib"
 
 [[lean_lib]]
 name = "PythagoreanTest"
+srcDir = "WithMathlib"
 
 [[require]]
 name = "mathlib"

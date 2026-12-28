@@ -1,6 +1,8 @@
 /-
 The few facts about the absolute value of a rational that core does not have.
 `Rat.abs` and its basic properties come with Lean.
+
+Builds on nothing else in this package.
 -/
 
 namespace FromScratch

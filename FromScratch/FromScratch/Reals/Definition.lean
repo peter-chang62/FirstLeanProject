@@ -1,6 +1,8 @@
 /-
 The real numbers: Cauchy sequences of rationals, up to "the difference tends
 to zero". They form a commutative ring containing a copy of the rationals.
+
+Builds on `Cauchy.lean` and `Algebra/CommRing.lean`.
 -/
 import FromScratch.Algebra.CommRing
 import FromScratch.Reals.Cauchy

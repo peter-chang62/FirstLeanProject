@@ -1,11 +1,13 @@
 /-
 The Pythagorean theorem for squared distances, over any commutative ring.
+
+Builds on `Point.lean`.
 -/
 import FromScratch.CoordinateGeometry.Point
 
 namespace FromScratch
 
-/-- **Pythagorean theorem, Level 1.** If the legs `C → A` and `C → B` of the
+/-- **Pythagorean theorem for squared distances.** If the legs `C → A` and `C → B` of the
 triangle `A B C` are orthogonal, then the squared length of `AB` is the sum of
 the squared lengths of `AC` and `BC`. -/
 theorem pythagorean_sq {R : Type} [CommRing R] (A B C : Point R)

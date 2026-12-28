@@ -2,6 +2,8 @@
 Square roots of reals. The root of `x` is a sequence of non-negative rationals
 whose squares close in on the terms of the sequence for `x`. No completeness is
 needed: such a sequence is already Cauchy.
+
+Builds on `Inverse.lean`.
 -/
 import FromScratch.Reals.Inverse
 

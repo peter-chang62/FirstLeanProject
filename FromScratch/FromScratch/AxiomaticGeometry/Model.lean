@@ -37,7 +37,7 @@ noncomputable def coordinatePlane : Geometry Real where
   sas := Model.sas
 
 /-- In the coordinate plane, a right angle in the sense of the axioms is exactly
-a pair of orthogonal arms, as in Level 1. -/
+a pair of orthogonal arms, as in `pythagorean_sq`. -/
 theorem coordinatePlane_rightAngle_iff (A O B : Point Real) :
     coordinatePlane.RightAngle A O B ↔ A ≠ O ∧ B ≠ O ∧ dot (A - O) (B - O) = 0 :=
   Model.rightAngle_iff A O B

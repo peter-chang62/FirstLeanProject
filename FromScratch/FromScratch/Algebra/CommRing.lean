@@ -1,6 +1,8 @@
 /-
 Commutative rings, built without Mathlib: the interface and the few facts
 that follow from it and are needed later.
+
+Builds on nothing else in this package.
 -/
 
 namespace FromScratch

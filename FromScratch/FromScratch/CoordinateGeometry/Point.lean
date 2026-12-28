@@ -1,5 +1,7 @@
 /-
 Points of the coordinate plane over a commutative ring, and squared distance.
+
+Builds on `Algebra/CommRing.lean`.
 -/
 import FromScratch.Algebra.CommRing
 

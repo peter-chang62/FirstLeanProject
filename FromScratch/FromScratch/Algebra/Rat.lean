@@ -1,5 +1,7 @@
 /-
 The rationals are an ordered field, so the interface can be satisfied.
+
+Builds on `OrderedField.lean`.
 -/
 import FromScratch.Algebra.OrderedField
 

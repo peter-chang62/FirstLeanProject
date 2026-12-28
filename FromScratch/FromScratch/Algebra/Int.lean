@@ -1,5 +1,7 @@
 /-
 The integers are a commutative ring, so the interface can be satisfied.
+
+Builds on `CommRing.lean`.
 -/
 import FromScratch.Algebra.CommRing
 

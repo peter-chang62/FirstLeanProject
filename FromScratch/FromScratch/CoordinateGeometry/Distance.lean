@@ -1,5 +1,7 @@
 /-
 Distance in the real plane, and the Pythagorean theorem for lengths.
+
+Builds on `SquaredDistance.lean` and `Reals/Sqrt.lean`.
 -/
 import FromScratch.CoordinateGeometry.SquaredDistance
 import FromScratch.Reals.Sqrt
@@ -21,7 +23,7 @@ theorem dist_nonneg (A B : Point Real) : 0 ≤ dist A B :=
 theorem dist_mul_self (A B : Point Real) : dist A B * dist A B = distSq A B :=
   Real.sqrt_mul_sqrt (distSq_nonneg A B)
 
-/-- **Pythagorean theorem, Level 2.** If the legs `C → A` and `C → B` of the
+/-- **Pythagorean theorem for lengths.** If the legs `C → A` and `C → B` of the
 triangle `A B C` are orthogonal, then the square on the length of `AB` is the
 sum of the squares on the lengths of `AC` and `BC`. -/
 theorem pythagorean_dist (A B C : Point Real)

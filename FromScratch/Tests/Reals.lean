@@ -4,6 +4,10 @@ and completeness.
 
 Every check runs at compile time, so `lake test` fails if any of them stops
 holding.
+
+Equality of reals cannot be decided by computing, so the checks are proofs.
+
+Builds on `FromScratch/Reals/`.
 -/
 import FromScratch.Algebra.Rat
 import FromScratch.Reals.Completeness

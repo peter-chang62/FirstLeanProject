@@ -85,7 +85,7 @@ end Geometry
 
 /-! ### The theorem -/
 
-/-- **Pythagorean theorem, Level 3.** In any geometry satisfying the axioms, if
+/-- **Pythagorean theorem from the axioms.** In any geometry satisfying the axioms, if
 the angle at `C` of the triangle `A B C` is right, then the square of `AB` is the
 sum of the squares of `AC` and `BC`. -/
 theorem pythagorean_axiomatic {F : Type} [OrderedField F] (G : Geometry F) (A B C : G.Point)
