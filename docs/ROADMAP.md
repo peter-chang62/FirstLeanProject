@@ -2,6 +2,25 @@
 
 The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, at three levels: squared distances, real lengths, and from geometry axioms. It belongs to no single session: each one reads it, works from it, and updates it for the next. [001](001-pythagorean-proof/README.md) is the Mathlib version and stays as it is.
 
+## Contents
+
+- [Next session](#next-session)
+- [Decisions](#decisions)
+- [Status](#status)
+- [How to update this file](#how-to-update-this-file)
+- [Gates for every session](#gates-for-every-session)
+  - [Who reviews](#who-reviews)
+- [Layout](#layout)
+- [Proof style](#proof-style)
+- [S1: scaffold and Level 1](#s1-scaffold-and-level-1)
+- [S2: real numbers, ring structure](#s2-real-numbers-ring-structure)
+- [S3: ordered field](#s3-ordered-field)
+- [S4: square roots and lengths (Level 2 theorem)](#s4-square-roots-and-lengths-level-2-theorem)
+- [S5: completeness](#s5-completeness)
+- [S6: Level 3 axioms and theorem](#s6-level-3-axioms-and-theorem)
+- [S7: model (are the axioms consistent?)](#s7-model-are-the-axioms-consistent)
+- [Change log](#change-log)
+
 ## Next session
 
 **S1: project scaffold and Level 1 theorem.**
