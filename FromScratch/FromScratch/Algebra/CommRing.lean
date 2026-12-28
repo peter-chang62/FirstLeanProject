@@ -22,10 +22,12 @@ namespace CommRing
 
 variable {R : Type} [CommRing R]
 
-/-! These two instances let `ac_rfl` reorder sums. -/
+/-! These instances let `ac_rfl` reorder sums and products. -/
 
 instance : Std.Associative (α := R) (· + ·) := ⟨add_assoc⟩
 instance : Std.Commutative (α := R) (· + ·) := ⟨add_comm⟩
+instance : Std.Associative (α := R) (· * ·) := ⟨mul_assoc⟩
+instance : Std.Commutative (α := R) (· * ·) := ⟨mul_comm⟩
 
 theorem add_zero (a : R) : a + 0 = a := by
   rw [add_comm, zero_add]
@@ -101,6 +103,26 @@ theorem add_sub_add_left (a b c : R) : (c + a) - (c + b) = a - b := by
   simp only [sub_eq_add_neg, neg_add]
   have regroup : c + a + (-c + -b) = a + -b + (-c + c) := by ac_rfl
   rw [regroup, neg_add_cancel, add_zero]
+
+theorem add_sub_cancel_left (a b : R) : a + b - a = b := by
+  rw [sub_eq_add_neg, add_comm a b, add_assoc, add_neg_cancel, add_zero]
+
+theorem sub_add_cancel_left (a b : R) : a - (a + b) = -b := by
+  rw [← neg_sub, add_sub_cancel_left]
+
+theorem add_sub_cancel (a b : R) : a + (b - a) = b := by
+  rw [sub_eq_add_neg, add_comm b, ← add_assoc, add_neg_cancel, zero_add]
+
+theorem sub_sub_self (a b : R) : a - (a - b) = b := by
+  rw [sub_eq_add_neg, neg_sub, add_sub_cancel]
+
+/-- `y + y - x`, the reflection of `x` through `y`, is as far on one side of
+`y` as `x` is on the other. -/
+theorem reflect_sub (x y : R) : y + y - x - y = y - x := by
+  rw [sub_eq_add_neg (y + y), sub_eq_add_neg _ y,
+    sub_eq_add_neg y x]
+  have regroup : y + y + -x + -y = (y + -x) + (y + -y) := by ac_rfl
+  rw [regroup, add_neg_cancel y, add_zero]
 
 /-- A number has at most one inverse. -/
 theorem inv_unique {a b c : R} (hb : a * b = 1) (hc : a * c = 1) : b = c :=

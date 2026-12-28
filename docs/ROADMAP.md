@@ -23,11 +23,14 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-**S6: Level 3 axioms and theorem.**
+**S7: coordinate model of the axioms.**
 
-- S1 to S5 are done, so Level 2 is complete. Read [004](004-from-scratch-level1/README.md) for the interfaces S6 builds on.
-- `Axioms.lean` and `Pythagorean.lean` import only `Algebra/`.
-- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) has general lemmas on `<`, squares and `abs` (`abs_of_nonneg`, `abs_of_nonpos`, `abs_neg`, `abs_sub_comm`, `abs_add_le`), which the ruler axiom will need. Add more there, without `grind` or `omega`.
+- S1 to S6 are done. S7 is the last session: it completes Level 3.
+- Read [007](007-from-scratch-square-roots/README.md) for `sqrt` and `dist`, and [009](009-from-scratch-level3/README.md) for `Geometry`.
+- Build `Geometry Real` with `Point Real` as the points, in `Level3/Model.lean`. The distance is `FromScratch.dist` from [Real/Pythagorean.lean](../FromScratch/FromScratch/Real/Pythagorean.lean).
+- [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) has `mul_pos`, `mul_self_pos`, `pos_of_mul_pos_left` and `abs_mul_of_nonneg`, among others.
+- The S6 review built the plane with Mathlib and found every axiom true, so no axiom change is expected.
+- `grind` cannot use our interface directly. If the hand algebra gets heavy, first add an instance turning an `OrderedField` into Lean's `grind` field classes. The field class also needs `0⁻¹ = 0`, which `OrderedField` does not promise (`Real.inv_zero` proves it for the reals): use only the ring and order classes, or add `inv_zero` to the interface and log it.
 
 ## Decisions
 
@@ -43,7 +46,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 | S3 | Real numbers as an ordered field | S2 | done | [006](006-from-scratch-ordered-field/README.md) |
 | S4 | Square roots, real lengths: **Level 2 theorem** | S3 | done | [007](007-from-scratch-square-roots/README.md) |
 | S5 | Completeness: **Level 2 complete** | S3 | done | [008](008-from-scratch-completeness/README.md) |
-| S6 | Geometry axioms and **Level 3 theorem** | S1 | not started | none yet |
+| S6 | Geometry axioms and **Level 3 theorem** | S1 | done | [009](009-from-scratch-level3/README.md) |
 | S7 | Coordinate model of the axioms: **Level 3 complete** | S4, S6 | not started | none yet |
 
 A session that turns out too big is split (S2a, S2b) and the table updated.
@@ -152,58 +155,9 @@ Gate: every Cauchy sequence of reals (tolerances `ofRat ε`, `ε > 0`) has a rea
 
 A Birkhoff/SMSG-style system: points, lines, lengths as numbers from an ordered field, and similar triangles. No coordinates; `Axioms.lean` and `Pythagorean.lean` import only `Algebra/`. This is not Euclid's or Hilbert's original system, which has no numbers and is far more work.
 
-```lean
-structure Geometry (F : Type) [OrderedField F] where
-  Point : Type
-  Line : Type
-  dist : Point → Point → F
-  pt : Line → F → Point                  -- the ruler on a line
-  angleCong : Point → Point → Point → Point → Point → Point → Prop  -- ∠AOB ≅ ∠A'O'B'
-  -- distance
-  dist_nonneg : ∀ A B, 0 ≤ dist A B
-  dist_comm : ∀ A B, dist A B = dist B A
-  dist_eq_zero : ∀ A B, dist A B = 0 ↔ A = B
-  -- lines and ruler
-  line_exists : ∀ A B, A ≠ B → ∃ l s t, pt l s = A ∧ pt l t = B
-  line_unique : ∀ A B l m, A ≠ B → (∃ s, pt l s = A) → (∃ s, pt l s = B) →
-    (∃ s, pt m s = A) → (∃ s, pt m s = B) → ∀ P, (∃ s, pt l s = P) ↔ (∃ s, pt m s = P)
-  ruler : ∀ l s t, dist (pt l s) (pt l t) = abs (s - t)
-  triangle : ∀ A B C, dist A C ≤ dist A B + dist B C
-  triangle_eq : ∀ A B C, A ≠ C → dist A C = dist A B + dist B C →
-    ∃ l a b c, pt l a = A ∧ pt l b = B ∧ pt l c = C
-  -- angles
-  angle_refl : ∀ A O B, A ≠ O → B ≠ O → angleCong A O B A O B
-  angle_symm : ∀ A O B A' O' B', angleCong A O B A' O' B' → angleCong A' O' B' A O B
-  angle_trans : ∀ A O B A' O' B' A'' O'' B'', angleCong A O B A' O' B' →
-    angleCong A' O' B' A'' O'' B'' → angleCong A O B A'' O'' B''
-  angle_swap : ∀ A O B, A ≠ O → B ≠ O → angleCong A O B B O A
-  angle_ray : ∀ l o a a' B, 0 < (a - o) * (a' - o) → B ≠ pt l o →
-    angleCong (pt l a) (pt l o) B (pt l a') (pt l o) B
-  -- similar triangles
-  sas : ∀ A O B A' O' B' k, A ≠ O → B ≠ O → A' ≠ O' → B' ≠ O' → 0 < k →
-    angleCong A O B A' O' B' → dist O' A' = k * dist O A → dist O' B' = k * dist O B →
-    dist A' B' = k * dist A B ∧ (A ≠ B → angleCong O A B O' A' B')
+Done. Source: [Axioms.lean](../FromScratch/FromScratch/Level3/Axioms.lean) (`Geometry`, `Geometry.RightAngle`), [Pythagorean.lean](../FromScratch/FromScratch/Level3/Pythagorean.lean) (`pythagorean_synthetic`), pinned in [Tests/Level3.lean](../FromScratch/Tests/Level3.lean). The proof route is in [009](009-from-scratch-level3/README.md).
 
-/-- Euclid's Definition 10: the angle is congruent to its supplement. -/
-def Geometry.RightAngle {F : Type} [OrderedField F] (G : Geometry F) (A O B : G.Point) : Prop :=
-  ∃ l o b, G.pt l o = O ∧ G.pt l b = B ∧ b ≠ o ∧ G.angleCong A O B A O (G.pt l (o + o - b))
-
-theorem pythagorean_synthetic {F : Type} [OrderedField F] (G : Geometry F) (A B C : G.Point)
-    (hA : A ≠ C) (hB : B ≠ C) (right : G.RightAngle A C B) :
-    G.dist A B * G.dist A B = G.dist A C * G.dist A C + G.dist B C * G.dist B C := sorry
-```
-
-Proof route (checked on paper), with `a = BC`, `b = AC`, `c = AB`, `h = ab/c`:
-1. `c > 0`, else SAS forces `b = 0`.
-2. Supplements of congruent angles are congruent (Hilbert's three-SAS argument).
-3. Put `D` on ray `AB` with `AD = b²/c`. SAS similarity gives `CD = h` and `∠ADC ≅ ∠ACB`; with step 2 the angle at `D` is right.
-4. Put `E` on ray `BA` with `BE = a²/c`. The same similarity gives `CE = h`.
-5. Reflect `C` through `D` to `C'`. The right angle gives `EC' = EC = h` for every `E` on line `AB` (step 2 again when `E` is past `A`). `CC' = 2h`, so by `triangle_eq` `E` is on line `CC'`, halfway: `E = D`.
-6. So `|c − b²/c| = a²/c` and `|c − a²/c| = b²/c`, whose only solution is `c² = a² + b²`.
-
-`grind` cannot use our interface directly. If the hand algebra gets heavy, first add an instance turning an `OrderedField` into Lean's `grind` field classes. The field class also needs `0⁻¹ = 0`, which `OrderedField` does not promise: use only the ring and order classes, or add `inv_zero` to the interface and log it.
-
-Gates: the axioms match the block above (or the change log says why not), and none mentions a squared length or a dot product; the theorem is proved. Level 3 is **not** complete until S7.
+Gates: the axioms match the specification (or the change log says why not), and none mentions a squared length or a dot product; the theorem is proved. Level 3 is **not** complete until S7.
 
 ## S7: model (are the axioms consistent?)
 
@@ -228,3 +182,4 @@ Gates: `coordinatePlane : Geometry Real` compiles; `(1,0), (0,0), (0,1)` is a ri
 - S2: took the absolute value on `Rat` from core (`Rat.abs`) and added only the lemmas it lacks ([RatAbs.lean](../FromScratch/FromScratch/Real/RatAbs.lean)), instead of building one. No statement changed.
 - S4: `Real.sqrt` is chosen from an existence proof, which builds the sequence described above, instead of being defined as that sequence, so nothing has to respect the quotient. `sqrt x = 0` for negative `x`, as the sequence gives. No statement changed.
 - S5: added `Real.tendsTo_unique` beyond the gate, so the tests can show that not every number is a limit. No definition or statement changed.
+- S6: the proof takes a shorter route than planned. It shows that the feet of the altitude measured from `A` and from `B` are the same point and compares their coordinates, instead of placing that point halfway along a reflected segment and solving two absolute-value equations. No definition, axiom or statement changed.

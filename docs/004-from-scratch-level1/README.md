@@ -14,9 +14,9 @@ Session S1 of the [roadmap](../ROADMAP.md): a package with no dependencies, the 
 
 ## Things to know
 
-- `ac_rfl` needs `Std.Associative` and `Std.Commutative` instances, which exist for `+` only.
+- `ac_rfl` needs `Std.Associative` and `Std.Commutative` instances, which exist for `+` and `*`.
 - `pythagorean_sq` depends on `propext` and `Classical.choice`. The gates allow both. The lemmas that use `ac_rfl` show the same pair, so it is the likely source.
-- `OrderedField` does not say `0⁻¹ = 0`, which Lean's `grind` field class needs. See the roadmap's S3 and S6.
+- `OrderedField` does not say `0⁻¹ = 0`, which Lean's `grind` field class needs. See the roadmap's S3 and **Next session**.
 - CI builds only the root package, so nothing checks `FromScratch/` automatically.
 
 ## History
