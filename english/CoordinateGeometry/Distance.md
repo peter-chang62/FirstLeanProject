@@ -4,7 +4,7 @@ Source: [Distance.lean](../../FromScratch/FromScratch/CoordinateGeometry/Distanc
 
 ## Strategy
 
-The squared distance of [Point.lean](../../FromScratch/FromScratch/CoordinateGeometry/Point.lean) works over any commutative ring. To get an actual length one needs a square root, so this file works over the real numbers. These are the project's *own* real numbers, built from the rationals in [Reals/](../../FromScratch/FromScratch/Reals/) (no page yet), not a library's.
+The squared distance of [Point.lean](../../FromScratch/FromScratch/CoordinateGeometry/Point.lean) works over any commutative ring. To get an actual length one needs a square root, so this file works over the real numbers. These are the project's *own* real numbers, [built from the rationals](../Reals/Definition.md), not a library's. Their square root is explained in [Sqrt](../Reals/Sqrt.md).
 
 1. A squared distance is never negative, because it is a sum of two squares.
 2. So it has a square root, and `dist A B` is defined to be that root.

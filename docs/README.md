@@ -19,7 +19,7 @@ Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it 
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
-| [012-english-companion](012-english-companion/README.md) | `english/`: the proof files explained in English, in three sessions; E1 done, E2 (`Reals/`) is next | 2026-12-28 |
+| [012-english-companion](012-english-companion/README.md) | `english/`: the proof files explained in English, in three sessions; E1 and E2 done, E3 (`AxiomaticGeometry/`) is next | 2026-12-28 |
 
 ### Done (describes the current code)
 

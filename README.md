@@ -26,7 +26,7 @@ No proof uses `sorry` or an axiom beyond Lean's usual `propext`, `Classical.choi
 | [FromScratch/FromScratch/CoordinateGeometry/](FromScratch/FromScratch/CoordinateGeometry/) | Points with coordinates, squared distance and distance |
 | [FromScratch/FromScratch/AxiomaticGeometry/](FromScratch/FromScratch/AxiomaticGeometry/) | Geometry from axioms, and the model of the axioms |
 | [FromScratch/Tests/](FromScratch/Tests/) | Tests, one file for each of the four folders above |
-| [english/](english/README.md) | The proofs explained in English, line by line, for readers who know math but not Lean. Partly written. |
+| [english/](english/README.md) | The proofs explained in English, line by line, for readers who know math but not Lean. The geometry from axioms is not covered yet. |
 | [docs/](docs/README.md) | Working records of how the project was built. Not needed to read the proofs. |
 
 ## Where to start reading
