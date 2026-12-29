@@ -12,3 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+
+  # `FromScratch/` is a separate Lake package, so the job above does not check it.
+  build-from-scratch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: FromScratch
+          build-args: "--wfail"  # any warning, including `sorry`, fails
+          test: true

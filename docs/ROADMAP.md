@@ -24,7 +24,7 @@ The master plan for proving the Pythagorean theorem in Lean 4 without Mathlib, a
 
 ## Next session
 
-None planned. S1 to S8 are done: all three levels are proved, and the repository is organized by subject ([011](011-reorganize/README.md) is the last record). Building `FromScratch/` in CI is not covered: the user deferred it.
+None planned. S1 to S8 are done: all three levels are proved, and the repository is organized by subject ([011](011-reorganize/README.md) is the last record). CI builds and tests `FromScratch/` too ([013](013-github-and-ci/README.md)).
 
 ## Decisions
 

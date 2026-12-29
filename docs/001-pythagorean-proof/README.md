@@ -21,7 +21,7 @@ A Lean 4 proof of the Pythagorean theorem with tests, installing Mathlib as need
 
 ## Not verified
 
-The CI workflow has not been run on GitHub.
+Nothing open for CI: it first ran on GitHub on 2026-12-28 ([013](../013-github-and-ci/README.md)).
 
 ## History
 

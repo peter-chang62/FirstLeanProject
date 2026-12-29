@@ -10,7 +10,7 @@ Remove the starter program, keep the user's scratch work out of the repository, 
 
 - There is no executable. [lakefile.toml](../../lakefile.toml) builds `Pythagorean` by default and tests with `PythagoreanTest`.
 - `scratch/` (formerly `Untitled/`) is ignored by [.gitignore](../../.gitignore) and belongs to no library.
-- The folder is a git repository. Nothing has been pushed, so CI has not run.
+- The folder is a git repository. It was later published to GitHub; see [013](../013-github-and-ci/README.md).
 
 ## History
 

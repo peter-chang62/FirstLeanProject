@@ -51,7 +51,7 @@ There is no way to run a single test: tests are `example`s and `#guard_msgs` blo
 ## Things to know
 
 - The Mathlib `rev` in `lakefile.toml` is the tag matching `lean-toolchain`. Change both together, along with `FromScratch/lean-toolchain`.
-- CI (`.github/workflows/lean_action_ci.yml`) uses `leanprover/lean-action`. It builds only the root package, not `FromScratch/`.
+- CI (`.github/workflows/lean_action_ci.yml`) uses `leanprover/lean-action`, with one job for each package: the root one, and `FromScratch/` with `--wfail` and its tests.
 - In tests, `norm_num`/`simp` can rewrite `dist !₂[a, b] !₂[c, d]` into a distance between single coordinates. Use `rw [dist_sq_plane ..]` (in `WithMathlib/PythagoreanTest.lean`) before simplifying.
 - The "consider adding `module`" build warnings are expected.
 

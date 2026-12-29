@@ -23,6 +23,7 @@ None.
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [013-github-and-ci](013-github-and-ci/README.md) | Published the repository on GitHub and added a CI job for `FromScratch/` | 2026-12-28 |
 | [012-english-companion](012-english-companion/README.md) | `english/`: every proof file explained in English, line by line, written in three sessions | 2026-12-28 |
 | [011-reorganize](011-reorganize/README.md) | Roadmap S8: folders named by subject, `WithMathlib/`, READMEs and a reading order; proof files named "Pythagorean…" | 2026-12-28 |
 | [010-from-scratch-model](010-from-scratch-model/README.md) | Roadmap S7: the coordinate plane satisfies the Level 3 axioms, which finishes Level 3 and the roadmap | 2026-12-27 |
