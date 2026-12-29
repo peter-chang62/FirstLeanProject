@@ -44,6 +44,10 @@ There is no way to run a single test: tests are `example`s and `#guard_msgs` blo
 
 `scratch/` is the user's scratch folder. Leave it alone, even if its contents look wrong or broken. Git ignores it and no library includes it, so `lake build` and `lake test` never check it; nothing tracked may import from it.
 
+## English companion
+
+`english/` explains the proof files (not the tests) for readers who know math but not Lean, and quotes their source. When you change a `.lean` file in `WithMathlib/` or `FromScratch/FromScratch/`, update its page in the same commit, if it has one: the quoted code, the line explanations and the strategy. Renaming or removing such a file renames or removes its page.
+
 ## Things to know
 
 - The Mathlib `rev` in `lakefile.toml` is the tag matching `lean-toolchain`. Change both together, along with `FromScratch/lean-toolchain`.
