@@ -12,7 +12,7 @@ This folder, `FromScratch/`, is a Lake package: it has its own `lakefile.toml` a
 | --- | --- | --- |
 | [Algebra/](FromScratch/Algebra/) | Our own `CommRing` and `OrderedField`, facts that follow from them, and `Int` and `Rat` as examples | nothing |
 | [Reals/](FromScratch/Reals/) | The reals as Cauchy sequences of rationals: an ordered field with square roots, and complete | `Algebra/` |
-| [CoordinateGeometry/](FromScratch/CoordinateGeometry/) | Points, `pythagorean_sq` over any commutative ring, and `pythagorean_dist` for lengths | `Algebra/`; `Distance.lean` also `Reals/` |
+| [CoordinateGeometry/](FromScratch/CoordinateGeometry/) | Points, `pythagorean_sq` over any commutative ring, and `pythagorean_dist` for lengths | `Algebra/`; `Distance.lean` and `PythagoreanDist.lean` also `Reals/` |
 | [AxiomaticGeometry/](FromScratch/AxiomaticGeometry/) | Axioms without coordinates and `pythagorean_axiomatic`; `Model.lean` and `Model/` show the axioms hold in the coordinate plane | `Algebra/`; the model also `Reals/` and `CoordinateGeometry/` |
 | [Tests/](Tests/) | One file for each folder above: the headline statements restated, examples, and axiom checks | what it tests |
 
@@ -26,7 +26,7 @@ Each file starts with a comment saying what it holds and what it builds on.
 | --- | --- |
 | `Algebra/` | `CommRing`, `Int`, `OrderedField`, `Rat`, `AbsoluteValue`, `Reflection` |
 | `Reals/` | `RatAbs`, `Cauchy`, `Definition`, `Order`, `Inverse`, `Approximation`, `Sqrt`, `Completeness` |
-| `CoordinateGeometry/` | `Point`, `SquaredDistance`, `Distance` |
+| `CoordinateGeometry/` | `Point`, `PythagoreanSq`, `Distance`, `PythagoreanDist` |
 | `AxiomaticGeometry/` | `Axioms`, `Basics`, `Supplement`, `RightAngle`, `Pythagorean` |
 | `AxiomaticGeometry/Model` | `Model/Setup`, `Model/Distance`, `Model/Lines`, `Model/Angles`, then `Model` itself |
 

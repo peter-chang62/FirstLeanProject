@@ -9,7 +9,8 @@ Session S4 of the [roadmap](../ROADMAP.md): square roots of reals, the distance 
 ## Current state
 
 - [Reals/Sqrt.lean](../../FromScratch/FromScratch/Reals/Sqrt.lean): `Real.sqrt`, `sqrt_nonneg`, `sqrt_mul_sqrt`, `sqrt_unique`, `sqrt_of_nonpos`.
-- [CoordinateGeometry/Distance.lean](../../FromScratch/FromScratch/CoordinateGeometry/Distance.lean): `dist`, `dist_nonneg`, `dist_mul_self`, `pythagorean_dist`, and `distSq_nonneg` for any ordered field.
+- [CoordinateGeometry/Distance.lean](../../FromScratch/FromScratch/CoordinateGeometry/Distance.lean): `dist`, `dist_nonneg`, `dist_mul_self`, and `distSq_nonneg` for any ordered field.
+- [CoordinateGeometry/PythagoreanDist.lean](../../FromScratch/FromScratch/CoordinateGeometry/PythagoreanDist.lean): `pythagorean_dist`.
 - [Algebra/OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.lean): general lemmas, including `mul_self_nonneg` and `mul_self_inj`.
 - [Tests/Reals.lean](../../FromScratch/Tests/Reals.lean) pins the statements and shows `√2` is not rational; [Tests/CoordinateGeometry.lean](../../FromScratch/Tests/CoordinateGeometry.lean) measures the 3-4-5 triangle.
 

@@ -109,12 +109,12 @@ The algebra interfaces come first because Levels 2 and 3 plug into them. Subtrac
 Done. Source:
 - Interfaces: [CommRing.lean](../FromScratch/FromScratch/Algebra/CommRing.lean), [OrderedField.lean](../FromScratch/FromScratch/Algebra/OrderedField.lean) (`abs` is in [AbsoluteValue.lean](../FromScratch/FromScratch/Algebra/AbsoluteValue.lean))
 - Instances: [Int.lean](../FromScratch/FromScratch/Algebra/Int.lean), [Rat.lean](../FromScratch/FromScratch/Algebra/Rat.lean)
-- Theorem: [Point.lean](../FromScratch/FromScratch/CoordinateGeometry/Point.lean), [SquaredDistance.lean](../FromScratch/FromScratch/CoordinateGeometry/SquaredDistance.lean) (`pythagorean_sq`, pinned in [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean))
+- Theorem: [Point.lean](../FromScratch/FromScratch/CoordinateGeometry/Point.lean), [PythagoreanSq.lean](../FromScratch/FromScratch/CoordinateGeometry/PythagoreanSq.lean) (`pythagorean_sq`, pinned in [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean))
 
 Gates:
 - `CommRing Int` and `OrderedField Rat` instances compile, so the interfaces can be satisfied.
 - Tests: known distances over `Rat` (`decide +kernel`), a 3-4-5 triangle meeting the hypothesis, a non-right triangle where the equation fails.
-- A search for `grind` or `omega` in `Algebra/`, `CoordinateGeometry/Point.lean` and `SquaredDistance.lean` finds no tactic calls.
+- A search for `grind` or `omega` in `Algebra/`, `CoordinateGeometry/Point.lean` and `PythagoreanSq.lean` finds no tactic calls.
 - G4 shown once: a temporary `sorry` in an unimported file makes the build fail.
 - `CLAUDE.md` describes the new folder and its commands.
 
@@ -138,7 +138,7 @@ Gates: `OrderedField Real` instance; `ofRat` preserves order; rationals come arb
 
 `sqrt x` comes from the sequence of rationals `sₙ ≥ 0` with `|sₙ² − max(xₙ,0)| ≤ 1/(n+1)`. It is Cauchy because `|a−b|² ≤ |a²−b²|` for `a, b ≥ 0`, so completeness is not needed here.
 
-Done. Source: [Sqrt.lean](../FromScratch/FromScratch/Reals/Sqrt.lean) (`Real.sqrt`), [Distance.lean](../FromScratch/FromScratch/CoordinateGeometry/Distance.lean) (`dist`, `pythagorean_dist`), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean) and [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean).
+Done. Source: [Sqrt.lean](../FromScratch/FromScratch/Reals/Sqrt.lean) (`Real.sqrt`), [Distance.lean](../FromScratch/FromScratch/CoordinateGeometry/Distance.lean) (`dist`), [PythagoreanDist.lean](../FromScratch/FromScratch/CoordinateGeometry/PythagoreanDist.lean) (`pythagorean_dist`), pinned in [Tests/Reals.lean](../FromScratch/Tests/Reals.lean) and [Tests/CoordinateGeometry.lean](../FromScratch/Tests/CoordinateGeometry.lean).
 
 Gates: `0 ≤ sqrt x`; `0 ≤ x → sqrt x * sqrt x = x`; uniqueness of the non-negative root; `sqrt 2 * sqrt 2 = 2` and `sqrt 2` is not `ofRat q` for any `q`; `dist = 5` on the 3-4-5 triangle. These reals are not computable, so tests are proofs, not `#guard`.
 
@@ -258,3 +258,4 @@ All of [Gates for every session](#gates-for-every-session), plus:
 - S7: added `coordinatePlane_rightAngle_iff` beyond the gate: a right angle in the model is exactly a pair of orthogonal arms. The `grind` bridge is a local instance for the reals, ring classes only, so `OrderedField` did not need `inv_zero`. No definition, axiom or statement changed.
 - S8: added at the user's request after S7, to reorganize the repository for readability. It renames `pythagorean_synthetic` to `pythagorean_axiomatic`; no statement changes.
 - S8: of the helpers the plan listed, `sub_x`, `sub_y`, `point_ext` and `dist_ne_zero` lost `private`. `arms_ne_zero` and `dot_arm` kept it, because splitting `Model.lean` by its section headings leaves all their uses in `Model/Angles.lean`. `Model.grindRing` is now `scoped` instead of `local`. No other declaration was renamed, and no statement changed.
+- After S8, at the user's request: a file that states a Pythagorean theorem has "Pythagorean" in its name. `SquaredDistance.lean` became `PythagoreanSq.lean`, and `pythagorean_dist` moved from `Distance.lean` to `PythagoreanDist.lean`. No statement changed.

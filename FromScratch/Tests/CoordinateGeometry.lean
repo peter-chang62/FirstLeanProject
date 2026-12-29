@@ -9,7 +9,8 @@ Builds on `FromScratch/CoordinateGeometry/`.
 import FromScratch.Algebra.Int
 import FromScratch.Algebra.Rat
 import FromScratch.CoordinateGeometry.Distance
-import FromScratch.CoordinateGeometry.SquaredDistance
+import FromScratch.CoordinateGeometry.PythagoreanDist
+import FromScratch.CoordinateGeometry.PythagoreanSq
 
 open FromScratch
 

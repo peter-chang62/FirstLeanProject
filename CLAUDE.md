@@ -37,7 +37,7 @@ There is no way to run a single test: tests are `example`s and `#guard_msgs` blo
 
 - `Algebra/`: our own `CommRing` and `OrderedField`, the absolute value and reflections, with `Int` and `Rat` instances. Uses nothing else.
 - `Reals/`: the reals as Cauchy sequences, an `OrderedField` with `sqrt` and completeness (`Real.complete`). Uses `Algebra/`.
-- `CoordinateGeometry/`: `pythagorean_sq` (squared distance, any commutative ring) and `pythagorean_dist` (lengths). Uses `Algebra/`; `Distance.lean` also `Reals/`.
+- `CoordinateGeometry/`: `pythagorean_sq` (squared distance, any commutative ring) and `pythagorean_dist` (lengths). Uses `Algebra/`; `Distance.lean` and `PythagoreanDist.lean` also `Reals/`.
 - `AxiomaticGeometry/`: geometry axioms without coordinates and `pythagorean_axiomatic`, which use only `Algebra/`. `Model.lean` and `Model/` satisfy the axioms on the real plane as `coordinatePlane`, so they use `Reals/` and `CoordinateGeometry/` too.
 
 `Tests/` has one file for each of the four folders. Both libraries use `globs`, so every `.lean` file in them is built, imported or not. It takes no dependencies; [docs/ROADMAP.md](docs/ROADMAP.md) has its gates and proof style.

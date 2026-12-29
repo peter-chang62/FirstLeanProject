@@ -7,8 +7,8 @@ The same theorem proved with Mathlib, and then three more ways without it.
 | Theorem | Says | Where |
 | --- | --- | --- |
 | `pythagorean` | In any real inner product space, if the legs at `C` are orthogonal then `dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2`. The short proof, using Mathlib. | [WithMathlib/Pythagorean.lean](WithMathlib/Pythagorean.lean) |
-| `pythagorean_sq` | For points with coordinates in any commutative ring, the same equation for squared distances. | [SquaredDistance.lean](FromScratch/FromScratch/CoordinateGeometry/SquaredDistance.lean) |
-| `pythagorean_dist` | For lengths in the coordinate plane, over real numbers built here from the rationals. | [Distance.lean](FromScratch/FromScratch/CoordinateGeometry/Distance.lean) |
+| `pythagorean_sq` | For points with coordinates in any commutative ring, the same equation for squared distances. | [PythagoreanSq.lean](FromScratch/FromScratch/CoordinateGeometry/PythagoreanSq.lean) |
+| `pythagorean_dist` | For lengths in the coordinate plane, over real numbers built here from the rationals. | [PythagoreanDist.lean](FromScratch/FromScratch/CoordinateGeometry/PythagoreanDist.lean) |
 | `pythagorean_axiomatic` | In any plane geometry satisfying axioms with no coordinates (points, lines, lengths, similar triangles). | [Pythagorean.lean](FromScratch/FromScratch/AxiomaticGeometry/Pythagorean.lean) |
 
 The last three use only the library that comes with Lean. The axioms do not contradict each other: the coordinate plane satisfies them ([Model.lean](FromScratch/FromScratch/AxiomaticGeometry/Model.lean)).
@@ -31,9 +31,9 @@ No proof uses `sorry` or an axiom beyond Lean's usual `propext`, `Classical.choi
 ## Where to start reading
 
 1. [WithMathlib/Pythagorean.lean](WithMathlib/Pythagorean.lean): the theorem in a few lines, when a library does the groundwork.
-2. [CoordinateGeometry/Point.lean](FromScratch/FromScratch/CoordinateGeometry/Point.lean), then [SquaredDistance.lean](FromScratch/FromScratch/CoordinateGeometry/SquaredDistance.lean): the shortest complete proof from scratch. It needs only [CommRing.lean](FromScratch/FromScratch/Algebra/CommRing.lean).
+2. [CoordinateGeometry/Point.lean](FromScratch/FromScratch/CoordinateGeometry/Point.lean), then [PythagoreanSq.lean](FromScratch/FromScratch/CoordinateGeometry/PythagoreanSq.lean): the shortest complete proof from scratch. It needs only [CommRing.lean](FromScratch/FromScratch/Algebra/CommRing.lean).
 3. [AxiomaticGeometry/Axioms.lean](FromScratch/FromScratch/AxiomaticGeometry/Axioms.lean), then [Pythagorean.lean](FromScratch/FromScratch/AxiomaticGeometry/Pythagorean.lean): what is assumed, and how the theorem follows. The lemmas it needs are in `Basics.lean`, `Supplement.lean` and `RightAngle.lean`.
-4. The reals, in this order: `Cauchy`, `Definition`, `Order`, `Inverse`, `Approximation`, `Sqrt`, then [CoordinateGeometry/Distance.lean](FromScratch/FromScratch/CoordinateGeometry/Distance.lean). `Completeness` shows that the construction gives the whole real line.
+4. The reals, in this order: `Cauchy`, `Definition`, `Order`, `Inverse`, `Approximation`, `Sqrt`, then [CoordinateGeometry/Distance.lean](FromScratch/FromScratch/CoordinateGeometry/Distance.lean) and [PythagoreanDist.lean](FromScratch/FromScratch/CoordinateGeometry/PythagoreanDist.lean). `Completeness` shows that the construction gives the whole real line.
 5. [AxiomaticGeometry/Model.lean](FromScratch/FromScratch/AxiomaticGeometry/Model.lean): the axioms hold in the coordinate plane.
 
 ## Build
