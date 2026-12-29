@@ -10,7 +10,7 @@ The squared distance of [Point.lean](../../FromScratch/FromScratch/CoordinateGeo
 2. So it has a square root, and `dist A B` is defined to be that root.
 3. Two facts follow at once: `dist A B` ≥ 0, and `dist A B` · `dist A B` = `distSq A B`.
 
-The [theorem for lengths](PythagoreanDist.md) needs only the second fact. The first is used later, for the model of the geometry axioms.
+The [theorem for lengths](PythagoreanDist.md) needs only the second fact. The first is used later, for [the model of the geometry axioms](../AxiomaticGeometry/Model.md).
 
 ## Line by line
 

@@ -1,6 +1,6 @@
 # Reading Lean
 
-The Lean syntax and tactics that the pages rely on, explained once. It assumes you know the math and nothing about Lean. It covers what the pages written so far use.
+The Lean syntax and tactics that the pages rely on, explained once. It assumes you know the math and nothing about Lean. It covers what the pages use.
 
 ## How a proof works
 
@@ -10,6 +10,8 @@ A proof can be written in two styles.
 
 - **Directly**, by naming the fact that proves the statement: `theorem ... : statement := some_earlier_fact a b`.
 - **With tactics**, after the word `by`. A tactic is a command. At each moment there is a **goal** (what remains to be shown) and a list of known facts and objects. Each tactic changes one or the other until nothing is left to show.
+
+The two mix: `(by ...)` inside a larger expression is a proof by tactics, written on the spot. `show P by ...` does the same and says first what is being proved.
 
 Indentation matters: indented lines belong to the line above them that opened a block.
 
@@ -30,6 +32,7 @@ None of them affects what is proved.
 | --- | --- |
 | `import A.B.C` | load another file, and everything it imports |
 | `namespace N` … `end N` | everything declared in between gets the prefix `N.`; inside, the prefix can be left off |
+| `open N` | names in `N` can be written without the prefix |
 | `open scoped X` | switch on the special notation belonging to `X` |
 | `variable {F : Type} [OrderedField F]` | every later theorem that mentions `F` gets these assumptions, without repeating them |
 
@@ -43,6 +46,12 @@ None of them affects what is proved.
 | `structure` | a new kind of object made of named parts, such as a point with an `x` and a `y` |
 | `class` | a structure that Lean looks up by itself, used for things like "R is a commutative ring" |
 | `instance` | registers that a particular type has such a structure, so that Lean finds it |
+| `structure S where`, then lines `name : type` | the parts of an `S`. A part can be a statement, and then every `S` comes with a proof of it |
+| `def x : S where` or `instance ... : S where`, then lines `name := value` | builds one `S`, part by part |
+| `def f : Nat → T`, then lines `\| 0 => ...` and `\| n + 1 => ...` | a definition by cases on the input |
+| `private` | the name can be used only in its own file |
+| `scoped instance` | an instance that is in force only inside its namespace, or where that namespace is opened |
+| `inferInstance` | "the instance that Lean already knows" |
 
 ## Names and brackets
 
@@ -62,7 +71,11 @@ In `theorem t {R : Type} [CommRing R] (a b : R) (h : a = b) : ...`:
 
 A theorem is used like a function: `t a b h` is the conclusion of `t` for those inputs. An underscore `_` asks Lean to fill in that input. `(a := x)` sets the input called `a` by name.
 
-In `fun n _ => ...`, an underscore stands for an input that the proof does not use.
+In `fun n _ => ...`, an underscore stands for an input that the proof does not use. A name that starts with an underscore, such as `_h`, says the same of a named input.
+
+Braces can also appear inside a statement: in `∀ {x y : F}, ...`, Lean works out x and y when the fact is used.
+
+An apostrophe is just part of a name: `a'` is a second a, and `A'O'` is the name of a fact about A' and O'.
 
 A name with a dot can be written after the object it is about: for `hf : IsCauchy f`, `hf.bounded` means `IsCauchy.bounded hf`. The same notation gets a named part of an object, as in `a.seq`.
 
@@ -92,7 +105,7 @@ A name with a dot can be written after the object it is about: for `hf : IsCauch
 | `P ∧ Q`, `P ∨ Q`, `¬ P` | and, or, not |
 | `a ≠ b` | a is not equal to b |
 | `x.symm`, `Ne.symm h` | an equation or "≠" with its sides swapped |
-| `h.1`, `h.2` | the first and second half of an "and" |
+| `h.1`, `h.2` | the first and second half of an "and". They chain: `h.1.2` is the second half of the first half |
 | `h.mp`, `h.mpr` | for `h : P ↔ Q`, the direction P → Q and the direction Q → P |
 | `⟨x, y⟩` | builds an object from its parts, such as both halves of an "and", or a witness x for "there exists" and the proof that it works |
 | `Or.inl p`, `Or.inr q` | proves "P or Q" by proving the left or the right side |
@@ -100,6 +113,7 @@ A name with a dot can be written after the object it is about: for `hf : IsCauch
 | `(· + ·)`, `(c + ·)` | the dot marks a gap: "the addition function", "the function adding c" |
 | `congrArg f h` | applies the function f to both sides of the equation `h` |
 | `rfl` | the proof that something equals itself |
+| `p.trans q` | from a = b (`p`) and b = c (`q`), the equation a = c |
 | `absurd h h'` | from a fact `h` and its negation `h'`, anything follows |
 | `funext` | two functions are equal if they agree at every input |
 | `propext` | two statements that imply each other are equal |
@@ -150,6 +164,7 @@ Lean does not by default assume that every statement can be decided, or that an 
 | `apply t` | the goal follows from theorem `t`; what `t` needs becomes the new goal |
 | `unfold f` | replace `f` by its definition, in the goal or `at` a known fact |
 | `generalize e = x at h` | give the expression `e` a new name `x` in the facts `h` and in the goal, forgetting what it was |
+| `at h k ⊢` | do the tactic in the facts `h` and `k`, and in the goal, which is written `⊢` |
 | `constructor` | split a goal "P if and only if Q" into its two directions |
 | `refine p` | like `exact`, but each `?_` in `p` is left as a new goal |
 | `have name : statement := proof` | prove an intermediate fact and keep it |
@@ -157,11 +172,14 @@ Lean does not by default assume that every statement can be decided, or that an 
 | `have := proof`, `have : statement := proof` | the same without a name; the fact is then called `this` |
 | `show statement` | restate the goal in another form that means the same by definition |
 | `intro x`, `intros` | "let x be given", or "assume …"; `intro ⟨a, b⟩` also takes the parts out |
+| `rintro ⟨x, hx⟩` | like `intro` with the parts taken out, to any depth |
 | `revert h` | the reverse of `intro`: move a known fact back into the goal |
 | `let name := value` | give a value a name inside a proof |
 | `obtain ⟨x, hx⟩ := h` | take the parts out of `h`, such as the x that exists and its property |
+| `rfl`, `-` or `_` in such a pattern | `rfl`: the part is an equation, use it at once to replace a variable. `-`: throw the part away. `_`: a part that is not used |
 | `subst h` | use an equation `h` for a variable to replace that variable everywhere |
 | `cases h with \| inl a => ... \| inr b => ...` | split an "or" into its two cases |
+| `cases A` | on an object made of parts, such as a point, replace it by its parts |
 | `by_cases h : P` | split into the case where P holds and the case where it does not |
 | `rcases k with h \| h \| h` | split into several cases at once |
 | `induction n with \| zero => ... \| succ n ih => ...` | proof by induction; `ih` is the induction hypothesis |
@@ -172,9 +190,10 @@ Lean does not by default assume that every statement can be decided, or that an 
 | `all_goals t` | run `t` on every remaining goal |
 | `·` | starts the proof of the next goal |
 | `calc` | a chain of equalities, each step with its own proof; `_` stands for the previous right side |
+| `congr 1` | to prove x + y = x' + y', prove x = x' and y = y'; the same for other operations |
 | `ac_rfl` | proves an equation whose sides differ only in the order and bracketing of sums or products |
 | `omega` | proves facts about addition, order and equality of integers and natural numbers |
-| `grind` | an automatic prover: combines the known facts, by rules of algebra and order among others, to reach the goal |
+| `grind` | an automatic prover: combines the known facts, by rules of algebra and order among others, to reach the goal. It does algebra only for types registered as one of its own rings ([the model](AxiomaticGeometry/Model/Setup.md) does this for the reals) |
 | `push_cast` | rewrites "the rational of n + 1" as "the rational of n, plus 1", and the like |
 | `exact_mod_cast p` | like `exact`, allowing for numbers moved between `Nat`, `Int` and `Rat` |
 | `decide` | proves a statement by computing whether it is true |

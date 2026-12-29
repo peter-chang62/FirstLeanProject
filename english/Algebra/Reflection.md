@@ -4,7 +4,7 @@ Source: [Reflection.lean](../../FromScratch/FromScratch/Algebra/Reflection.lean)
 
 ## Strategy
 
-In the geometry from axioms, the points of a line are numbered by elements of an [ordered field](OrderedField.md). Statements about positions on a line then become algebra about these coordinates. This file collects that algebra.
+In the [geometry from axioms](../AxiomaticGeometry/Axioms.md), the points of a line are numbered by elements of an [ordered field](OrderedField.md). Statements about positions on a line then become algebra about these coordinates. This file collects that algebra.
 
 - **Reflection.** The reflection of x through y is y + y − x. If x ≠ y, it differs from y and from x, and it lies on the other side of y.
 - **Sides.** "a and c are on opposite sides of o" is expressed by (a − o)(c − o) < 0, and "on the same side" by a positive product.

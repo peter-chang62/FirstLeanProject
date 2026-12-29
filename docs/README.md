@@ -17,14 +17,13 @@ Planned work across sessions is in the master [ROADMAP.md](ROADMAP.md). Read it 
 
 ### Active (work still open)
 
-| Topic | Summary | Updated |
-| --- | --- | --- |
-| [012-english-companion](012-english-companion/README.md) | `english/`: the proof files explained in English, in three sessions; E1 and E2 done, E3 (`AxiomaticGeometry/`) is next | 2026-12-28 |
+None.
 
 ### Done (describes the current code)
 
 | Topic | Summary | Updated |
 | --- | --- | --- |
+| [012-english-companion](012-english-companion/README.md) | `english/`: every proof file explained in English, line by line, written in three sessions | 2026-12-28 |
 | [011-reorganize](011-reorganize/README.md) | Roadmap S8: folders named by subject, `WithMathlib/`, READMEs and a reading order; proof files named "Pythagorean…" | 2026-12-28 |
 | [010-from-scratch-model](010-from-scratch-model/README.md) | Roadmap S7: the coordinate plane satisfies the Level 3 axioms, which finishes Level 3 and the roadmap | 2026-12-27 |
 | [009-from-scratch-level3](009-from-scratch-level3/README.md) | Roadmap S6: geometry axioms without coordinates and the Level 3 theorem `pythagorean_axiomatic` (then `pythagorean_synthetic`) | 2026-12-27 |

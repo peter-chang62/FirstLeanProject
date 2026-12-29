@@ -4,7 +4,7 @@ Source: [AbsoluteValue.lean](../../FromScratch/FromScratch/Algebra/AbsoluteValue
 
 ## Strategy
 
-Defines |a| in any [ordered field](OrderedField.md) and proves its usual properties. The geometry axioms use it: the distance between two points of a line is |s − t|, where s and t are their coordinates.
+Defines |a| in any [ordered field](OrderedField.md) and proves its usual properties. The [geometry axioms](../AxiomaticGeometry/Axioms.md) use it: the distance between two points of a line is |s − t|, where s and t are their coordinates.
 
 **Definition:** |a| is a if 0 ≤ a, and −a otherwise.
 

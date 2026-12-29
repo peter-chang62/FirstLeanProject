@@ -4,7 +4,7 @@ Source: [OrderedField.lean](../../FromScratch/FromScratch/Algebra/OrderedField.l
 
 ## Strategy
 
-Lengths need more than a ring: they need an order, and division. This file states what an ordered field is and derives what later files use about order, signs and squares. The rationals satisfy the axioms ([Rat.lean](Rat.md)), the project's real numbers are later shown to satisfy them, and the geometry from axioms measures its lengths in an arbitrary ordered field.
+Lengths need more than a ring: they need an order, and division. This file states what an ordered field is and derives what later files use about order, signs and squares. The rationals satisfy the axioms ([Rat.lean](Rat.md)), the project's real numbers are later shown to satisfy them, and the [geometry from axioms](../AxiomaticGeometry/Axioms.md) measures its lengths in an arbitrary ordered field.
 
 **The interface** is a [commutative ring](CommRing.md) with inverses, division, ≤ and <, and ten more axioms: 0 ≠ 1, inverses of non-zero elements, a total order, and compatibility of the order with addition and multiplication. Nothing is said about what 0⁻¹ is.
 
